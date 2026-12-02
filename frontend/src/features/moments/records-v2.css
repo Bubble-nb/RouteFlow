@@ -1,0 +1,861 @@
+.rf-records-app {
+  background: #eef2f7;
+}
+
+.rf-records-v2 {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 0 0 calc(112px + env(safe-area-inset-bottom));
+  background: #eef2f7;
+  color: #171a20;
+}
+
+.rf-records-hero {
+  position: relative;
+  height: clamp(264px, 34dvh, 300px);
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(10, 28, 46, 0.08), transparent 40%),
+    url("/images/records-hero-1.jpg") center 48% / cover no-repeat,
+    #7ca8cb;
+}
+
+.rf-records-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.rf-records-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(12, 29, 48, 0.32) 0%, transparent 42%),
+    linear-gradient(
+      180deg,
+      transparent 40%,
+      rgba(238, 242, 247, 0.06) 58%,
+      rgba(238, 242, 247, 0.46) 78%,
+      rgba(238, 242, 247, 0.82) 91%,
+      #eef2f7 100%
+    );
+}
+
+.rf-records-hero__head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 16px) 16px 0;
+}
+
+.rf-records-hero__head h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  text-shadow: 0 2px 14px rgba(13, 32, 51, 0.28);
+}
+
+.rf-records__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rf-record-action.rf-travel-round {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 5px 16px rgba(13, 32, 51, 0.16);
+}
+
+.rf-record-action--glass {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+.rf-record-action--add {
+  background: #fff;
+  color: #171a20;
+}
+
+.rf-record-filters {
+  position: absolute;
+  z-index: 3;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  height: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(22, 37, 55, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 30px rgba(15, 35, 58, 0.12);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+}
+
+.rf-record-filters__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 4);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(22, 38, 58, 0.14);
+  transform: translateX(calc(var(--rf-filter-index, 0) * 100%));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rf-record-filters button {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 40px;
+  border-radius: 999px;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 200ms ease;
+}
+
+.rf-record-filters button.is-active {
+  color: #171a20;
+}
+
+.rf-records-content {
+  position: relative;
+  z-index: 2;
+  margin-top: -4px;
+  padding: 14px 16px 0;
+}
+
+.rf-records-content .rf-moment-filter {
+  margin: 0 0 12px;
+}
+
+.rf-record-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rf-record-toolbar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: -2px 0 12px;
+}
+
+.rf-record-toolbar__spacer {
+  flex: 1;
+}
+
+.rf-record-toolbar .rf-moment-drafts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.rf-record-toolbar .rf-record-draft {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.rf-record-layout {
+  position: relative;
+  flex: none;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 5px 16px rgba(31, 47, 72, 0.08);
+}
+
+/* Two layers travel at slightly different springs. The blurred trail lags a
+   touch behind the solid thumb, so switching feels viscous rather than snappy. */
+.rf-record-layout__thumb,
+.rf-record-layout__trail {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: 36px;
+  border-radius: 999px;
+  pointer-events: none;
+  transform: translateX(calc(var(--rf-layout-index, 0) * 38px));
+}
+
+.rf-record-layout__thumb {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(22, 38, 58, 0.13);
+  transition: transform 560ms cubic-bezier(0.3, 1.42, 0.52, 1);
+}
+
+.rf-record-layout__trail {
+  background: rgba(255, 255, 255, 0.58);
+  filter: blur(5px);
+  opacity: 0.7;
+  transition: transform 680ms cubic-bezier(0.2, 0.9, 0.3, 1) 35ms;
+}
+
+.rf-record-layout button {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: transparent;
+  color: #6f7887;
+  transition:
+    color 220ms var(--tt-ease-standard),
+    transform 260ms var(--rf-spring, cubic-bezier(0.34, 1.32, 0.64, 1));
+}
+
+.rf-record-layout button:active {
+  transform: scale(0.9);
+}
+
+.rf-record-layout button.is-active {
+  color: #171a20;
+}
+
+/* Double-column mode is a loose photo wall, not a perfectly aligned grid:
+   cards keep their natural text height and cycle through a few media ratios. */
+.rf-record-feed.is-single {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.rf-record-feed.is-single .rf-record-card {
+  width: 100%;
+}
+
+/* In one-column mode the photo is a wide banner and every line of text gets
+   the full card width. The text must never collapse into a narrow square. */
+.rf-record-feed.is-single .rf-record-card.has-media {
+  display: block;
+  min-height: 0;
+}
+
+.rf-record-feed.is-single .rf-record-card.has-media .rf-record-card__media {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.rf-record-feed.is-single .rf-record-card.has-media .rf-record-card__body {
+  min-height: 0;
+  padding: 16px 44px 18px 18px;
+}
+
+.rf-record-feed.is-single .rf-record-card.has-media .rf-record-card__chevron {
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+}
+
+.rf-record-feed.is-single .rf-record-card.is-text .rf-record-card__body {
+  min-height: 92px;
+  padding: 18px 42px 18px 20px;
+}
+
+/* Layout swaps morph every card into its new position. The spring overshoots
+   slightly, giving the reflow a sticky, settling quality. */
+html[data-record-layout="true"] ::view-transition-group(*) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.2, 1.08, 0.3, 1);
+}
+
+/* Do not cross-fade one card snapshot over another: that reads as a blurred
+   pane sitting on top of the photo. The new snapshot stays crisp and only the
+   group geometry overshoots into place. */
+html[data-record-layout="true"] ::view-transition-old(*) {
+  animation: none;
+  opacity: 0;
+}
+
+html[data-record-layout="true"] ::view-transition-new(*) {
+  animation: none;
+  opacity: 1;
+}
+
+/* The tab bar is persistent chrome, not part of the reflow. A named group
+   lifts it above the morphing cards so photos never paint over the camera;
+   disabling its animation keeps it fixed while the feed settles. */
+html[data-record-layout="true"] .rf-tabbar {
+  view-transition-name: rf-record-tabbar;
+}
+
+html[data-record-layout="true"] .rf-tabbar__record-float {
+  view-transition-name: rf-record-camera;
+}
+
+html[data-record-layout="true"] ::view-transition-group(rf-record-tabbar),
+html[data-record-layout="true"] ::view-transition-group(rf-record-camera) {
+  animation: none;
+}
+
+html[data-record-layout="true"] ::view-transition-old(rf-record-tabbar),
+html[data-record-layout="true"] ::view-transition-old(rf-record-camera) {
+  animation: none;
+  opacity: 0;
+}
+
+html[data-record-layout="true"] ::view-transition-new(rf-record-tabbar),
+html[data-record-layout="true"] ::view-transition-new(rf-record-camera) {
+  animation: none;
+  opacity: 1;
+}
+
+/* A true two-column photo wall. Each column is an independent flex stack:
+   this always produces two columns (even with two cards), never leaves a
+   text card under a tall neighbour, and avoids multi-column rebalancing. */
+.rf-record-feed.is-double {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rf-record-feed.is-double .rf-record-column {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rf-record-feed.is-double .rf-record-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.rf-record-feed.is-double .rf-record-card__media {
+  aspect-ratio: 4 / 5;
+}
+
+.rf-record-feed.is-double .rf-record-card:nth-child(3n + 1) .rf-record-card__media {
+  aspect-ratio: 3 / 4;
+}
+
+.rf-record-feed.is-double .rf-record-card:nth-child(3n + 2) .rf-record-card__media {
+  aspect-ratio: 1 / 1;
+}
+
+.rf-record-feed.is-double .rf-record-card__body {
+  min-height: 0;
+  padding: 12px 12px 14px;
+  gap: 6px;
+}
+
+.rf-record-feed.is-double .rf-record-card__meta {
+  font-size: 11.5px;
+  gap: 5px;
+}
+
+.rf-record-feed.is-double .rf-record-card__body > p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.rf-record-feed.is-double .rf-record-card__association {
+  font-size: 11.5px;
+}
+
+.rf-record-feed.is-double .rf-record-card__chevron {
+  display: none;
+}
+
+.rf-record-card.rf-moment-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #171a20;
+  box-shadow: 0 5px 18px rgba(31, 47, 72, 0.055);
+  cursor: pointer;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.rf-record-card.rf-moment-card:active {
+  transform: scale(0.987);
+}
+
+.rf-record-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e8eef5;
+}
+
+.rf-record-card__media > img,
+.rf-record-card__media > .rf-moment-media-loading,
+.rf-record-card__media > .rf-moment-media-fallback {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.rf-record-card__count {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  width: auto;
+  min-width: 30px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(15, 25, 38, 0.52);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.rf-record-card__body {
+  position: relative;
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 42px 16px 17px;
+}
+
+.rf-record-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #737c8c;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.rf-record-card__meta time {
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-record-card__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rf-record-card__visibility {
+  min-height: 24px;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f4f8;
+  color: #7c8695;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background 220ms ease,
+    color 220ms ease,
+    transform 240ms cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+.rf-record-card__visibility:active {
+  transform: scale(0.95);
+}
+
+.rf-record-card__visibility.is-public {
+  background: rgba(66, 117, 255, 0.12);
+  color: #3672e8;
+}
+
+.rf-record-card__visibility:disabled {
+  opacity: 0.6;
+}
+
+html[data-theme="dark"] .rf-record-card__visibility {
+  background: rgba(255, 255, 255, 0.08);
+  color: #aab3c2;
+}
+
+html[data-theme="dark"] .rf-record-card__visibility.is-public {
+  background: rgba(102, 150, 255, 0.18);
+  color: #9dbdff;
+}
+
+.rf-record-card__body > p {
+  margin: 0;
+  color: #171a20;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.58;
+  letter-spacing: 0.005em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rf-record-card__association {
+  color: #737c8c;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rf-record-card__chevron {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8b94a3;
+}
+
+.rf-record-card.has-media .rf-record-card__chevron {
+  top: 21px;
+  transform: none;
+}
+
+.rf-record-draft {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #171a20;
+  box-shadow: 0 4px 14px rgba(31, 47, 72, 0.05);
+}
+
+.rf-record-draft > span {
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: #e9efff;
+  color: #4275ff;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rf-record-draft > strong {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.rf-moment-drafts {
+  margin-bottom: 12px;
+}
+
+.rf-record-filter-empty {
+  margin: 40px 4px;
+  color: #737c8c;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  text-align: center;
+}
+
+.rf-records-content .rf-records-empty {
+  margin-top: 28px;
+}
+
+@media (max-width: 370px) {
+  .rf-records-hero__head {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .rf-record-filters {
+    left: 14px;
+    right: 14px;
+  }
+
+  .rf-records-content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (min-width: 720px) {
+  .rf-records-v2 {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .rf-record-feed {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-record-filters__thumb,
+  .rf-record-layout__thumb,
+  .rf-record-layout__trail,
+  .rf-record-card.rf-moment-card {
+    transition: none;
+  }
+}
+
+.rf-record-action--add.rf-travel-round {
+  background: #fff;
+  color: #171a20;
+}
+
+/* Records typography follows the RouteFlow display face — no heavy sans. */
+.rf-records-hero__head h1,
+.rf-record-filters button,
+.rf-record-filter-empty,
+.rf-record-draft > strong,
+.rf-record-draft > span,
+.rf-record-card__meta,
+.rf-record-card__body > p,
+.rf-record-card__association {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.rf-records-hero__head h1 {
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: 0.045em;
+}
+
+.rf-record-filters button {
+  font-size: 15px;
+  letter-spacing: 0.035em;
+}
+
+/* Dark theme follows the immersive Record design instead of keeping the
+   light-blue paper surface. */
+html[data-theme="dark"] .rf-records-app {
+  background: #0f1116;
+}
+
+html[data-theme="dark"] .rf-records-v2 {
+  background: #0f1116;
+  color: #f5f6f8;
+}
+
+html[data-theme="dark"] .rf-records-hero__shade {
+  background:
+    linear-gradient(180deg, rgba(3, 8, 16, 0.5) 0%, transparent 42%),
+    linear-gradient(
+      180deg,
+      transparent 40%,
+      rgba(15, 17, 22, 0.08) 58%,
+      rgba(15, 17, 22, 0.48) 78%,
+      rgba(15, 17, 22, 0.86) 92%,
+      #0f1116 100%
+    );
+}
+
+html[data-theme="dark"] .rf-records-hero {
+  background:
+    linear-gradient(180deg, rgba(3, 8, 16, 0.12), transparent 42%),
+    url("/images/records-hero-1.jpg") center 48% / cover no-repeat,
+    #0b1522;
+}
+
+html[data-theme="dark"] .rf-record-filters {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(6, 10, 17, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .rf-record-filters__thumb {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .rf-record-filters button {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="dark"] .rf-record-filters button.is-active {
+  color: #171a20;
+}
+
+html[data-theme="dark"] .rf-record-card.rf-moment-card {
+  background: #1b1e25;
+  color: #f5f6f8;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="dark"] .rf-record-card__meta,
+html[data-theme="dark"] .rf-record-card__association {
+  color: #9aa3b1;
+}
+
+html[data-theme="dark"] .rf-record-card__body > p {
+  color: #f5f6f8;
+}
+
+html[data-theme="dark"] .rf-record-card__chevron {
+  color: #9aa3b1;
+}
+
+html[data-theme="dark"] .rf-record-card__media {
+  background: #242832;
+}
+
+html[data-theme="dark"] .rf-record-draft {
+  background: #1b1e25;
+  color: #f5f6f8;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .rf-record-draft > span {
+  background: rgba(66, 117, 255, 0.18);
+  color: #9dbdff;
+}
+
+html[data-theme="dark"] .rf-record-filter-empty {
+  color: #9aa3b1;
+}
+
+html[data-theme="dark"] .rf-record-layout {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 5px 16px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .rf-record-layout button {
+  color: #a9b1bf;
+}
+
+html[data-theme="dark"] .rf-record-layout__thumb {
+  background: #f7f8fa;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .rf-record-layout__trail {
+  background: rgba(247, 248, 250, 0.42);
+}
+
+html[data-theme="dark"] .rf-record-layout button.is-active {
+  color: #171a20;
+}
+
+html[data-theme="dark"] .rf-record-action--glass {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] .rf-record-action--add.rf-travel-round {
+  background: #f7f8fa;
+  color: #171a20;
+}
+
+html[data-theme="dark"] .rf-record-action--add.rf-travel-round {
+  background: #ffffff !important;
+  color: #171a20 !important;
+}
+
+html[data-theme="dark"] .rf-record-filters__thumb {
+  background: #ffffff;
+}
+
+.rf-records-hero__carousel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.rf-records-hero__carousel .rf-records-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  opacity: 0;
+  transform: scale(1.035);
+  transition:
+    opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 7000ms ease-out;
+}
+
+.rf-records-hero__carousel .rf-records-hero__image:first-child.is-active {
+  transition:
+    opacity 360ms ease,
+    transform 7000ms ease-out;
+}
+
+.rf-records-hero__carousel .rf-records-hero__image.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-records-hero__carousel .rf-records-hero__image {
+    transition: none;
+    transform: none;
+  }
+}

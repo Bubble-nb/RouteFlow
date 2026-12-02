@@ -1,0 +1,917 @@
+/* ============================================================
+   RouteFlow — flow-page visual layer
+   Import / review / edit / optimize / settings. Loaded last.
+   ============================================================ */
+
+/* ---------- Shared controls ---------- */
+
+.rf-btn {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-btn--primary {
+  border-color: transparent;
+  background: var(--tt-accent);
+  color: #fff;
+  box-shadow: var(--tt-shadow-active);
+}
+
+.rf-btn--secondary {
+  border-color: transparent;
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-primary);
+}
+
+.rf-icon-btn.rf-glass {
+  color: var(--tt-text-primary);
+}
+
+.rf-field > span {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.rf-field input,
+.rf-field select {
+  border-color: var(--tt-separator);
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.rf-field input:focus,
+.rf-field select:focus {
+  border-color: var(--tt-accent);
+}
+
+.rf-note {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--tt-text-secondary);
+}
+
+.rf-note--danger {
+  color: var(--tt-danger);
+}
+
+.rf-seg {
+  padding: 3px;
+  border: 0;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-surface-secondary);
+}
+
+.rf-seg button {
+  min-height: 32px;
+  border-radius: var(--tt-radius-pill);
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.rf-seg button.is-active {
+  background: var(--tt-surface);
+  color: var(--tt-accent);
+  box-shadow: 0 2px 8px rgba(24, 35, 58, 0.08);
+}
+
+/* ---------- Import ---------- */
+
+.rf-import-page,
+.rf-confirm {
+  background: var(--tt-bg);
+}
+
+.rf-import-page__brand,
+.rf-confirm__brand {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rf-import-page__title,
+.rf-confirm__title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--tt-text-primary);
+}
+
+.rf-import-mode {
+  padding: 4px;
+  border: 0;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-surface-secondary);
+}
+
+.rf-import-mode button {
+  min-height: 34px;
+  border-radius: var(--tt-radius-pill);
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.rf-import-mode button.is-active {
+  background: var(--tt-surface);
+  color: var(--tt-accent);
+  box-shadow: 0 2px 8px rgba(24, 35, 58, 0.08);
+}
+
+.rf-import__upload-card {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-import__label {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.rf-import__textarea {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: 0.015em;
+}
+
+.rf-import__textarea::placeholder {
+  color: var(--tt-text-secondary);
+}
+
+.rf-import__textarea:focus {
+  border-color: var(--tt-accent);
+}
+
+.rf-import__drop {
+  background: transparent;
+}
+
+.rf-import__drop strong {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-import__drop small {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-import__file-item {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface-secondary);
+}
+
+.rf-import__file-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.rf-import__file-meta {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+.rf-import__file-icon {
+  color: var(--tt-accent);
+  background: var(--tt-accent-soft);
+}
+
+.rf-import__file-progress {
+  background: var(--tt-surface-secondary);
+}
+
+.rf-import__file-progress span {
+  background: var(--tt-accent);
+}
+
+.rf-import__privacy {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+.rf-import__cancel,
+.rf-import__submit {
+  border-radius: var(--tt-radius-pill);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-import__cancel {
+  border-color: transparent;
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-primary);
+}
+
+.rf-import__submit {
+  border-color: transparent;
+  background: var(--tt-accent);
+  box-shadow: var(--tt-shadow-active);
+}
+
+.rf-import__city input {
+  border-color: var(--tt-separator);
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface);
+  font-family: var(--font-display);
+}
+
+/* ---------- Review / confirm ---------- */
+
+.rf-confirm__card {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-confirm__source {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+}
+
+.rf-confirm__rematch {
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.rf-confirm__warnings {
+  border: 0.5px solid rgba(228, 154, 53, 0.2);
+  border-radius: var(--tt-radius-md);
+  background: rgba(228, 154, 53, 0.08);
+  color: var(--tt-warning);
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+html[data-theme="dark"] .rf-confirm__warnings {
+  background: rgba(228, 154, 53, 0.12);
+}
+
+.rf-confirm__batch-error {
+  color: var(--tt-danger);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-confirm__batch-error button {
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+}
+
+.rf-confirm__day {
+  border-top: 0.5px solid var(--tt-separator);
+}
+
+.rf-confirm__day-label {
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.rf-confirm__day-head h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-confirm__date {
+  border-color: var(--tt-separator);
+  border-radius: var(--tt-radius-sm);
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-confirm__stops {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface);
+  overflow: hidden;
+}
+
+.rf-confirm-stop {
+  border-top-color: var(--tt-separator);
+}
+
+.rf-confirm-stop__num {
+  border-color: var(--tt-separator);
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+}
+
+.rf-confirm-stop__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-confirm-stop__meta {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.rf-confirm-stop__badge {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+
+.rf-confirm-stop__badge--matched {
+  color: var(--tt-success);
+  background: rgba(46, 173, 114, 0.1);
+}
+
+.rf-confirm-stop__badge--ambiguous {
+  color: var(--tt-warning);
+  background: rgba(228, 154, 53, 0.12);
+}
+
+.rf-confirm-stop__badge--unmatched {
+  color: var(--tt-danger);
+  background: rgba(228, 93, 93, 0.1);
+}
+
+.rf-confirm__footer.rf-glass {
+  background: rgba(250, 251, 253, 0.9);
+  border-top: 0.5px solid var(--tt-separator);
+  border-radius: 0;
+  box-shadow: 0 -10px 30px rgba(24, 35, 58, 0.08);
+}
+
+html[data-theme="dark"] .rf-confirm__footer.rf-glass {
+  background: rgba(27, 29, 34, 0.92);
+}
+
+.rf-confirm__footer-text {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Edit ---------- */
+
+.rf-edit {
+  background: var(--tt-bg);
+}
+
+.rf-edit__eyebrow {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.rf-edit__undo {
+  min-height: 38px;
+  padding: 0 11px;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.rf-edit__title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--tt-text-primary);
+}
+
+.rf-edit__days.rf-glass {
+  border: 1px solid var(--tt-glass-border);
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-glass-regular-bg);
+  box-shadow: 0 6px 20px rgba(24, 35, 58, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+.rf-edit__days .rf-day-switch__goo {
+  background: rgba(52, 120, 246, 0.25);
+}
+
+.rf-edit__days .rf-day-switch__liquid {
+  background: var(--tt-surface);
+  border: 0.5px solid var(--tt-separator);
+  box-shadow: 0 2px 8px rgba(24, 35, 58, 0.1);
+}
+
+.rf-edit__days button {
+  min-height: 30px;
+  border-radius: var(--tt-radius-pill);
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+.rf-edit__days button.is-active {
+  color: var(--tt-accent);
+}
+
+.rf-edit__add-day {
+  color: var(--tt-accent);
+}
+
+.rf-edit__delete-day {
+  color: var(--tt-danger);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.rf-edit__day-date {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-edit__day-date input {
+  border-color: var(--tt-separator);
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+}
+
+.rf-edit-stop {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface);
+  box-shadow: none;
+}
+
+.rf-edit-stop__handle {
+  color: var(--tt-text-tertiary);
+}
+
+.rf-edit-stop__num {
+  border-color: var(--tt-separator);
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+}
+
+.rf-edit-stop__name {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.015em;
+}
+
+.rf-edit-stop__meta {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.rf-edit-stop__actions button {
+  color: var(--tt-text-secondary);
+}
+
+.rf-edit__add {
+  min-height: 46px;
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface-secondary);
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.rf-edit__empty {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.rf-editor {
+  border: 1px solid var(--tt-glass-border);
+  border-radius: var(--tt-radius-sheet);
+  background: rgba(250, 251, 253, 0.96);
+  box-shadow: 0 24px 60px rgba(24, 35, 58, 0.16);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+
+html[data-theme="dark"] .rf-editor {
+  background: rgba(27, 29, 34, 0.96);
+  border-color: var(--tt-glass-border);
+}
+
+.rf-editor__field > span,
+.rf-editor__label {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-editor input,
+.rf-editor textarea,
+.rf-editor select {
+  border-color: var(--tt-separator);
+  border-radius: var(--tt-radius-sm);
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+}
+
+.rf-editor .rf-mode {
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+/* ---------- Optimize ---------- */
+
+.rf-optimize {
+  background: var(--tt-bg);
+}
+
+.rf-optimize__brand {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rf-optimize__title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--tt-text-primary);
+}
+
+.rf-optimize__card {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-optimize__label {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.rf-optimize__note {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.rf-optimize__locks {
+  background: var(--tt-surface-secondary);
+  border-radius: var(--tt-radius-md);
+}
+
+.rf-optimize__lock {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12px;
+}
+
+.rf-optimize__warnings {
+  border: 0.5px solid rgba(228, 154, 53, 0.2);
+  border-radius: var(--tt-radius-md);
+  background: rgba(228, 154, 53, 0.08);
+  color: var(--tt-warning);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-optimize__run {
+  min-height: 50px;
+  border-radius: var(--tt-radius-pill);
+  font-size: 15px;
+}
+
+.rf-optimize__result {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-optimize__result-head,
+.rf-optimize__orders,
+.rf-optimize__metrics {
+  border-color: var(--tt-separator);
+}
+
+.rf-optimize__reason,
+.rf-optimize__order-label,
+.rf-optimize__blocked {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-optimize__row {
+  border-top-color: var(--tt-separator);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.rf-optimize__constraints {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+}
+
+.rf-optimize__actions .rf-btn {
+  min-height: 46px;
+  border-radius: var(--tt-radius-pill);
+}
+
+/* ---------- Settings ---------- */
+
+.rf-settings-page {
+  background: var(--tt-bg);
+}
+
+.rf-settings {
+  background: transparent;
+}
+
+.rf-settings__brand {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rf-settings__title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--tt-text-primary);
+}
+
+.rf-settings__group-label {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.rf-settings__card {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-settings__row + .rf-settings__row::before {
+  background: var(--tt-separator);
+}
+
+.rf-settings__label {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.015em;
+}
+
+.rf-settings__hint {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.rf-settings__value {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-settings__note {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.rf-settings__row--danger .rf-settings__label {
+  color: var(--tt-danger);
+}
+
+.rf-settings__icon {
+  border-radius: 10px;
+}
+
+.rf-settings__row--button {
+  min-height: 58px;
+}
+
+.rf-settings .rf-switch {
+  background: rgba(95, 100, 109, 0.18);
+}
+
+.rf-settings .rf-switch.is-on {
+  background: var(--tt-accent);
+}
+
+/* ---------- Autosave feedback + focus ---------- */
+
+.rf-edit__save-state {
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  transition:
+    color 180ms var(--tt-ease-standard),
+    opacity 180ms var(--tt-ease-standard);
+}
+
+.rf-edit__save-state--saving {
+  color: var(--tt-text-secondary);
+}
+
+.rf-edit__save-state--saved {
+  color: var(--tt-success);
+}
+
+.rf-edit__save-state--error {
+  color: var(--tt-danger);
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--tt-accent);
+  outline-offset: 2px;
+}
+
+/* The search field lives inside a clipped glass capsule; the browser focus
+   ring reads as two blue vertical bars at its sides. The capsule itself
+   already communicates focus, so suppress the ring here only. */
+.rf-search__input:focus,
+.rf-search__input:focus-visible {
+  outline: none;
+}
+
+.rf-explore__action {
+  min-height: 44px;
+}
+
+.rf-explore__close {
+  width: 36px;
+  height: 36px;
+}
+
+.rf-confirm__rematch,
+.rf-sheet__retry {
+  min-height: 38px;
+  padding: 0 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-edit__save-state {
+    transition: none !important;
+  }
+}
+
+.rf-import__privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--tt-radius-sm);
+  background: var(--tt-accent-soft);
+  color: var(--tt-text-secondary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.rf-import__privacy::before {
+  content: "i";
+  width: 17px;
+  height: 17px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--tt-accent);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* The legacy warm-paper dark theme turned primary buttons into a washed-out
+   pale blue. The Apple layer keeps the brand blue and white type in both
+   appearances. */
+html[data-theme="dark"] .rf-btn--primary,
+html[data-theme="dark"] .rf-sheet__actions .rf-btn--primary,
+html[data-theme="dark"] .rf-exec__navigate {
+  border-color: transparent;
+  background: var(--tt-accent);
+  color: #fff;
+  box-shadow: var(--tt-shadow-active);
+}
+
+html[data-theme="dark"] .rf-settings .rf-switch.is-on {
+  background: var(--tt-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Dark settings readability pass.
+   The multicolour icon tiles and blue active-segment type read as noise in
+   the dark appearance. Keep the page typographic: neutral glyphs, white
+   labels, grey secondary values, and a single calm control accent.
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rf-settings .rf-settings__group-label {
+  color: var(--tt-text-secondary);
+}
+
+html[data-theme="dark"] .rf-settings .rf-settings__label {
+  color: var(--tt-text-primary);
+}
+
+html[data-theme="dark"] .rf-settings .rf-settings__value {
+  color: var(--tt-text-primary);
+}
+
+html[data-theme="dark"] .rf-settings .rf-settings__icon--orange,
+html[data-theme="dark"] .rf-settings .rf-settings__icon--blue,
+html[data-theme="dark"] .rf-settings .rf-settings__icon--green,
+html[data-theme="dark"] .rf-settings .rf-settings__icon--purple,
+html[data-theme="dark"] .rf-settings .rf-settings__icon--red,
+html[data-theme="dark"] .rf-settings .rf-settings__icon--gray {
+  background: rgba(255, 255, 255, 0.07);
+  color: #c4c8d0;
+}
+
+html[data-theme="dark"] .rf-settings .rf-seg button {
+  color: var(--tt-text-secondary);
+}
+
+html[data-theme="dark"] .rf-settings .rf-seg button.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--tt-text-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="dark"] .rf-settings .rf-switch.is-on {
+  background: #6f9fd8;
+}

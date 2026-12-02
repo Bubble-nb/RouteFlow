@@ -1,0 +1,321 @@
+{
+  "zhonglou": [
+    {
+      "poiId": "B001D09TAA",
+      "name": "西安钟楼",
+      "address": "西安地铁2号线钟楼站C出口正对面",
+      "city": "西安市",
+      "longitude": 108.94703,
+      "latitude": 34.25943,
+      "category": "风景名胜;风景名胜;风景名胜"
+    },
+    {
+      "poiId": "BV10069661",
+      "name": "钟楼(地铁站)",
+      "address": "2号线;6号线",
+      "city": "西安市",
+      "longitude": 108.947068,
+      "latitude": 34.261023,
+      "category": "交通设施服务;地铁站;地铁站"
+    },
+    {
+      "poiId": "B0KUNLRP4V",
+      "name": "钟楼",
+      "address": "碑林区",
+      "city": "西安市",
+      "longitude": 108.94774,
+      "latitude": 34.259968,
+      "category": "地名地址信息;热点地名;热点地名"
+    }
+  ],
+  "huimin": [
+    {
+      "poiId": "B001D140J1",
+      "name": "回民街",
+      "address": "西仓南巷4号",
+      "city": "西安市",
+      "longitude": 108.936378,
+      "latitude": 34.264587,
+      "category": "购物服务;特色商业街;步行街"
+    },
+    {
+      "poiId": "B0FFGB57U9",
+      "name": "西安回民街家庭民宿",
+      "address": "回民美食街中段(北院门111号)",
+      "city": "西安市",
+      "longitude": 108.943804,
+      "latitude": 34.262179,
+      "category": "住宿服务;宾馆酒店;宾馆酒店"
+    },
+    {
+      "poiId": "B0FFLPVVNT",
+      "name": "西安钟楼回民街美居酒店",
+      "address": "莲湖路30号(北大街地铁站B口出向西20米近回民街)",
+      "city": "西安市",
+      "longitude": 108.94426,
+      "latitude": 34.269545,
+      "category": "住宿服务;宾馆酒店;宾馆酒店"
+    }
+  ],
+  "yongningmen": [
+    {
+      "poiId": "B0FFKG0HLU",
+      "name": "西安城墙永宁门城楼",
+      "address": "南大街2号西安城墙内(南侧)",
+      "city": "西安市",
+      "longitude": 108.94701,
+      "latitude": 34.251573,
+      "category": "风景名胜;风景名胜相关;旅游景点"
+    },
+    {
+      "poiId": "BV10073376",
+      "name": "永宁门(地铁站)",
+      "address": "2号线",
+      "city": "西安市",
+      "longitude": 108.946952,
+      "latitude": 34.248186,
+      "category": "交通设施服务;地铁站;地铁站"
+    },
+    {
+      "poiId": "B0FFKM7M80",
+      "name": "西安城墙永宁门城楼南入口售票处",
+      "address": "西安城墙永宁门城楼",
+      "city": "西安市",
+      "longitude": 108.94711,
+      "latitude": 34.250263,
+      "category": "生活服务;售票处;公园景点售票处"
+    }
+  ],
+  "shuyuanmen": [
+    {
+      "poiId": "B001D08U3U",
+      "name": "西安书院门步行街",
+      "address": "书院门24号",
+      "city": "西安市",
+      "longitude": 108.949263,
+      "latitude": 34.252959,
+      "category": "购物服务;特色商业街;步行街|地名地址信息;交通地名;道路名"
+    },
+    {
+      "poiId": "B0FFIN7X48",
+      "name": "西安书院门古玩艺术城",
+      "address": "书院门8号地下",
+      "city": "西安市",
+      "longitude": 108.950443,
+      "latitude": 34.252853,
+      "category": "购物服务;专卖店;古玩字画店"
+    },
+    {
+      "poiId": "B0M6XAPIP2",
+      "name": "安居巷书院门小区",
+      "address": "南院门街道书院门107号",
+      "city": "西安市",
+      "longitude": 108.949575,
+      "latitude": 34.253025,
+      "category": "购物服务;购物相关场所;购物相关场所"
+    }
+  ],
+  "beilin": [
+    {
+      "poiId": "B001D06484",
+      "name": "西安碑林博物馆",
+      "address": "三学街15号",
+      "city": "西安市",
+      "longitude": 108.95286,
+      "latitude": 34.254497,
+      "category": "科教文化服务;博物馆;博物馆"
+    },
+    {
+      "poiId": "B0FFFYRY5C",
+      "name": "西安碑林博物馆售票处",
+      "address": "三学街15号西安碑林博物馆",
+      "city": "西安市",
+      "longitude": 108.953019,
+      "latitude": 34.252203,
+      "category": "生活服务;售票处;售票处"
+    },
+    {
+      "poiId": "B0FFF465NX",
+      "name": "西安碑林博物馆-游客服务中心",
+      "address": "三学街15号西安碑林博物馆",
+      "city": "西安市",
+      "longitude": 108.952671,
+      "latitude": 34.252193,
+      "category": "生活服务;信息咨询中心;服务中心"
+    }
+  ],
+  "shaanxi": [
+    {
+      "poiId": "B001D03PEX",
+      "name": "陕西历史博物馆",
+      "address": "小寨东路91号",
+      "city": "西安市",
+      "longitude": 108.955044,
+      "latitude": 34.224199,
+      "category": "科教文化服务;博物馆;博物馆"
+    },
+    {
+      "poiId": "B0FFGPTJCJ",
+      "name": "陕西历史博物馆停车场(出入口)",
+      "address": "小寨东路与文娱巷交叉口东北100米",
+      "city": "西安市",
+      "longitude": 108.953721,
+      "latitude": 34.223389,
+      "category": "交通设施服务;停车场;停车场出入口"
+    },
+    {
+      "poiId": "B0FFHSIN65",
+      "name": "陕西历史博物馆停车场",
+      "address": "小寨东路91号陕西历史博物馆内",
+      "city": "西安市",
+      "longitude": 108.954099,
+      "latitude": 34.223795,
+      "category": "交通设施服务;停车场;公共停车场"
+    }
+  ],
+  "dayanta": [
+    {
+      "poiId": "B001D023F0",
+      "name": "大雁塔",
+      "address": "慈恩路1号大慈恩寺内",
+      "city": "西安市",
+      "longitude": 108.964176,
+      "latitude": 34.218229,
+      "category": "风景名胜;风景名胜;风景名胜"
+    },
+    {
+      "poiId": "BV10069778",
+      "name": "大雁塔(地铁站)",
+      "address": "3号线;4号线",
+      "city": "西安市",
+      "longitude": 108.963999,
+      "latitude": 34.223416,
+      "category": "交通设施服务;地铁站;地铁站"
+    },
+    {
+      "poiId": "B0FFFVSF6C",
+      "name": "大雁塔文化休闲景区",
+      "address": "和平门外雁塔路123号",
+      "city": "西安市",
+      "longitude": 108.964706,
+      "latitude": 34.219335,
+      "category": "风景名胜;风景名胜;国家级景点"
+    }
+  ],
+  "furongyuan": [
+    {
+      "poiId": "B001D092BB",
+      "name": "大唐芙蓉园",
+      "address": "曲江新区芙蓉西路99号",
+      "city": "西安市",
+      "longitude": 108.97436,
+      "latitude": 34.212717,
+      "category": "风景名胜;风景名胜;国家级景点"
+    },
+    {
+      "poiId": "BV10527902",
+      "name": "大唐芙蓉园(地铁站)",
+      "address": "4号线",
+      "city": "西安市",
+      "longitude": 108.971227,
+      "latitude": 34.209813,
+      "category": "交通设施服务;地铁站;地铁站"
+    },
+    {
+      "poiId": "B001D14BMF",
+      "name": "大唐芙蓉园-芙蓉湖",
+      "address": "曲江新区芙蓉西路99号大唐芙蓉园内",
+      "city": "西安市",
+      "longitude": 108.975811,
+      "latitude": 34.214546,
+      "category": "风景名胜;风景名胜相关;旅游景点"
+    }
+  ],
+  "buyecheng": [
+    {
+      "poiId": "B001D0VWAX",
+      "name": "大唐不夜城",
+      "address": "雁塔南路428号",
+      "city": "西安市",
+      "longitude": 108.964046,
+      "latitude": 34.213866,
+      "category": "风景名胜;风景名胜相关;旅游景点|购物服务;特色商业街;特色商业街"
+    },
+    {
+      "poiId": "BV09247297",
+      "name": "大唐不夜城(地铁站)",
+      "address": "8号(环)线",
+      "city": "西安市",
+      "longitude": 108.963797,
+      "latitude": 34.196903,
+      "category": "交通设施服务;地铁站;地铁站"
+    },
+    {
+      "poiId": "B0K2FUKHTI",
+      "name": "印象·富士官方体验店-西安大唐不夜城",
+      "address": "慈恩路威斯汀酒店大堂西侧(大悦城对面)",
+      "city": "西安市",
+      "longitude": 108.961998,
+      "latitude": 34.215113,
+      "category": "购物服务;家电电子卖场;家电电子卖场"
+    }
+  ],
+  "bingmayong": [
+    {
+      "poiId": "B0FFGXMLTU",
+      "name": "秦始皇兵马俑博物馆",
+      "address": "秦陵北路",
+      "city": "西安市",
+      "longitude": 109.28196,
+      "latitude": 34.386214,
+      "category": "科教文化服务;博物馆;博物馆"
+    },
+    {
+      "poiId": "B001D09OYW",
+      "name": "秦始皇帝陵博物院",
+      "address": "秦陵北路",
+      "city": "西安市",
+      "longitude": 109.282057,
+      "latitude": 34.386299,
+      "category": "风景名胜;风景名胜;国家级景点"
+    },
+    {
+      "poiId": "B001D0095C",
+      "name": "秦始皇兵马俑博物馆第1停车场",
+      "address": "临蓝路秦始皇兵马俑博物馆",
+      "city": "西安市",
+      "longitude": 109.285846,
+      "latitude": 34.38951,
+      "category": "交通设施服务;停车场;公共停车场"
+    }
+  ],
+  "huaqing": [
+    {
+      "poiId": "B001D006F1",
+      "name": "华清宫",
+      "address": "华清路38号",
+      "city": "西安市",
+      "longitude": 109.215759,
+      "latitude": 34.356728,
+      "category": "风景名胜;风景名胜;世界遗产"
+    },
+    {
+      "poiId": "B0FFI7F46Y",
+      "name": "华清宫-陶乐园",
+      "address": "华清路38号华清宫内(南侧)",
+      "city": "西安市",
+      "longitude": 109.214921,
+      "latitude": 34.35373,
+      "category": "风景名胜;风景名胜相关;旅游景点"
+    },
+    {
+      "poiId": "B0FFF9VQ3W",
+      "name": "华清池",
+      "address": "骊山街道华清路38号",
+      "city": "西安市",
+      "longitude": 109.212025,
+      "latitude": 34.363241,
+      "category": "风景名胜;风景名胜;国家级景点"
+    }
+  ]
+}

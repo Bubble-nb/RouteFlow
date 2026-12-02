@@ -1,0 +1,51 @@
+# ---- secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- node ----
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# ---- os / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- local data ----
+fixtures/uploads/
+*.log
+
+backend/data/
+
+# deploy ssh keys
+deploy/ssh/
+admin-login.json
+
+# android signing / local build state
+mobile/android/keystore.properties
+mobile/android/keystore/
+mobile/android/local.properties
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+
+# local toolchains, generated archives and design scratch files
+.tools/
+.design-inbox/
+prototype/
+*.tar.gz
+*.zip
+profile95.png
+comma-tree.json

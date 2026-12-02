@@ -1,0 +1,1 @@
+"""AMap Web Service integration."""

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#F5F6F8" />
+  <title>更新 RouteFlow</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f1f4f8;
+      --card: rgba(255,255,255,.86);
+      --ink: #1c1c1e;
+      --muted: #69717d;
+      --line: rgba(60,60,67,.12);
+      --accent: #3478f6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101216;
+        --card: rgba(38,41,49,.9);
+        --ink: #f5f6f8;
+        --muted: #a1a5ad;
+        --line: rgba(255,255,255,.12);
+        --accent: #7aa7ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(90% 70% at 50% 0%, rgba(116,169,255,.2), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "LXGW WenKai Screen", "Kaiti SC", "STKaiti", "KaiTi", serif;
+    }
+    main {
+      width: min(390px, 100%);
+      padding: 28px 24px 22px;
+      border: 1px solid var(--line);
+      border-radius: 27px;
+      background: var(--card);
+      box-shadow: 0 24px 70px rgba(18,30,50,.14);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      backdrop-filter: blur(26px) saturate(160%);
+      text-align: center;
+    }
+    .mark {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #3d8dff, #1d58c9);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 500;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 10px 24px rgba(52,120,246,.24);
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: .02em; }
+    p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    a {
+      display: block;
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      letter-spacing: .02em;
+    }
+    #status { min-height: 1.6em; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">R</div>
+    <h1>正在更新 RouteFlow</h1>
+    <p id="status">正在清理旧的网页缓存，不会删除你的本机行程和账号。</p>
+    <a href="/community?rf_build=156">如果页面没有自动打开，点这里</a>
+  </main>
+  <script>
+    (async function refreshRouteFlow() {
+      const status = document.getElementById("status");
+      try {
+        if ("serviceWorker" in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registrations.map((registration) => registration.unregister()));
+        }
+        if ("caches" in window) {
+          const names = await caches.keys();
+          await Promise.all(names.map((name) => caches.delete(name)));
+        }
+        status.textContent = "旧缓存已清理，正在打开新版 RouteFlow…";
+        window.setTimeout(function () {
+          document.cookie = "rf_ios_build=156; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
+          window.location.replace("/community?rf_build=156");
+        }, 550);
+      } catch (error) {
+        status.textContent = "清理旧缓存失败，请点下方按钮打开新版。";
+        console.error("RouteFlow refresh failed", error);
+      }
+    })();
+  </script>
+</body>
+</html>

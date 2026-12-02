@@ -1,0 +1,244 @@
+.rf-alert {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: max(22px, env(safe-area-inset-top)) 20px
+    max(22px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.rf-alert__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: rgba(14, 18, 26, 0.3);
+  -webkit-backdrop-filter: blur(7px) saturate(115%);
+  backdrop-filter: blur(7px) saturate(115%);
+  cursor: default;
+  animation: rf-alert-scrim-in 220ms ease both;
+}
+
+.rf-alert__card {
+  position: relative;
+  width: min(420px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--tt-glass-border, rgba(255, 255, 255, 0.62));
+  border-radius: 27px;
+  background:
+    radial-gradient(120% 120% at 18% 0%, rgba(255, 255, 255, 0.7), transparent 56%),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(247, 249, 252, 0.9)
+    );
+  color: var(--tt-text-primary);
+  box-shadow:
+    0 28px 80px rgba(17, 24, 38, 0.24),
+    0 2px 10px rgba(17, 24, 38, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(34px) saturate(175%);
+  backdrop-filter: blur(34px) saturate(175%);
+  outline: none;
+  animation: rf-alert-card-in 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rf-alert__body {
+  padding: 25px 24px 20px;
+  text-align: center;
+}
+
+.rf-alert__body h2 {
+  margin: 0;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display, "LXGW WenKai Screen", serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+}
+
+.rf-alert__body p {
+  margin: 9px 0 0;
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display, "LXGW WenKai Screen", serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+.rf-alert__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--tt-separator, rgba(60, 60, 67, 0.12));
+}
+
+.rf-alert__actions button {
+  min-height: 51px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-display, "LXGW WenKai Screen", serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+
+.rf-alert__cancel {
+  color: var(--tt-text-secondary);
+  border-right: 1px solid var(--tt-separator, rgba(60, 60, 67, 0.12)) !important;
+}
+
+.rf-alert__approve {
+  color: var(--tt-accent);
+  font-weight: 500 !important;
+}
+
+.rf-alert__approve.is-destructive {
+  color: var(--tt-danger);
+}
+
+.rf-alert__actions button:active {
+  background: rgba(120, 130, 150, 0.09);
+  transform: scale(0.985);
+}
+
+.rf-alert__actions button:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--tt-accent) 9%, transparent);
+}
+
+.rf-alert__approve.is-destructive:focus-visible {
+  background: color-mix(in srgb, var(--tt-danger) 9%, transparent);
+}
+
+.rf-alert__scrim:focus-visible {
+  outline: none;
+}
+
+html[data-theme="dark"] .rf-alert__scrim {
+  background: rgba(2, 5, 10, 0.58);
+}
+
+html[data-theme="dark"] .rf-alert__card {
+  border-color: rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(120% 120% at 18% 0%, rgba(255, 255, 255, 0.1), transparent 54%),
+    linear-gradient(
+      145deg,
+      rgba(38, 42, 51, 0.92),
+      rgba(24, 27, 34, 0.9)
+    );
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.56),
+    0 2px 10px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .rf-alert__body h2 {
+  color: #f7f8fb;
+}
+
+html[data-theme="dark"] .rf-alert__body p {
+  color: #b4bac4;
+}
+
+html[data-theme="dark"] .rf-alert__actions button:active {
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.rf-alert.is-closing {
+  pointer-events: none;
+}
+
+.rf-alert.is-closing .rf-alert__scrim {
+  animation: rf-alert-scrim-out 200ms ease both;
+}
+
+.rf-alert.is-closing .rf-alert__card {
+  animation: rf-alert-card-out 200ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@keyframes rf-alert-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rf-alert-scrim-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes rf-alert-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.945);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rf-alert-card-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.965);
+  }
+}
+
+@media (max-width: 380px) {
+  .rf-alert {
+    padding-inline: 14px;
+  }
+
+  .rf-alert__body {
+    padding: 22px 19px 17px;
+  }
+
+  .rf-alert__body h2 {
+    font-size: 20px;
+  }
+
+  .rf-alert__body p {
+    font-size: 13.5px;
+  }
+
+  .rf-alert__actions button {
+    min-height: 49px;
+    font-size: 15.5px;
+  }
+}
+
+html[data-reduce-motion="true"] .rf-alert__scrim,
+html[data-reduce-motion="true"] .rf-alert__card,
+html[data-reduce-motion="true"] .rf-alert.is-closing .rf-alert__scrim,
+html[data-reduce-motion="true"] .rf-alert.is-closing .rf-alert__card {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-alert__scrim,
+  .rf-alert__card,
+  .rf-alert.is-closing .rf-alert__scrim,
+  .rf-alert.is-closing .rf-alert__card {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F1EA" />
+    <meta name="robots" content="noindex" />
+    <title>下载 RouteFlow · Android</title>
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/wenkai/wenkai.css" />
+    <style>
+      :root {
+        --ink: #171a21;
+        --ink-2: #5d626c;
+        --ink-3: #8d929b;
+        --paper: #f4f1ea;
+        --card: rgba(255, 255, 255, 0.78);
+        --line: rgba(23, 26, 33, 0.09);
+        --blue: #1469d8;
+        --blue-soft: rgba(20, 105, 216, 0.1);
+        --green: #2f9e66;
+        --radius: 30px;
+        --shadow: 0 24px 64px rgba(28, 38, 55, 0.12), 0 2px 8px rgba(28, 38, 55, 0.05);
+        --font: "LXGW WenKai Screen", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        font-family: var(--font);
+        color: var(--ink);
+        background:
+          radial-gradient(900px 520px at 12% -8%, rgba(198, 219, 255, 0.85), transparent 62%),
+          radial-gradient(760px 520px at 96% 2%, rgba(255, 226, 199, 0.78), transparent 58%),
+          radial-gradient(900px 700px at 50% 110%, rgba(214, 232, 219, 0.55), transparent 60%),
+          var(--paper);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        letter-spacing: 0.01em;
+      }
+      a { color: inherit; }
+      .shell { width: min(1060px, 100%); margin: 0 auto; padding: 26px 20px 66px; }
+      .top { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+      .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .brand img { width: 46px; height: 46px; border-radius: 14px; box-shadow: 0 8px 20px rgba(23, 26, 33, 0.16); }
+      .brand .wordmark { display: block; width: 146px; height: auto; color: var(--ink); overflow: visible; }
+      .top-link {
+        flex: none; display: inline-flex; align-items: center; gap: 7px;
+        min-height: 42px; padding: 0 16px; border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.86);
+        background: rgba(255, 255, 255, 0.56);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 22px rgba(23, 26, 33, 0.08);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        text-decoration: none; font-size: 14.5px; color: var(--ink-2);
+      }
+      .hero { text-align: center; padding: 58px 0 26px; }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 7px 13px; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.52); border: 1px solid rgba(255, 255, 255, 0.8);
+        color: var(--ink-2); font-size: 12.5px; letter-spacing: 0.08em;
+      }
+      .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(47, 158, 102, 0.14); }
+      .hero h1 {
+        margin: 18px 0 10px; font-weight: 400; letter-spacing: 0.03em;
+        font-size: clamp(34px, 6.2vw, 58px); line-height: 1.16;
+      }
+      .hero p { margin: 0 auto; max-width: 560px; color: var(--ink-2); font-size: 16px; line-height: 1.8; }
+      .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 640px; margin: 22px auto 0; }
+      .card {
+        position: relative; display: flex; flex-direction: column;
+        padding: 26px; border-radius: var(--radius);
+        background: linear-gradient(158deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.62));
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(24px) saturate(165%);
+        -webkit-backdrop-filter: blur(24px) saturate(165%);
+        overflow: hidden;
+      }
+      .card::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.5), transparent 54%);
+      }
+      .card-head { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 14px; }
+      .plat-icon {
+        flex: none; width: 54px; height: 54px; border-radius: 17px;
+        display: grid; place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(23, 26, 33, 0.08);
+      }
+      .plat-icon--android { background: linear-gradient(150deg, rgba(201, 240, 214, 0.92), rgba(157, 224, 183, 0.5)); color: #1f7a4d; }
+      .plat-icon svg { width: 27px; height: 27px; }
+      .card h2 { position: relative; z-index: 1; margin: 16px 0 6px; font-size: 25px; font-weight: 400; letter-spacing: 0.02em; }
+      .card .lede { position: relative; z-index: 1; margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.75; }
+      .meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 0; padding: 0; list-style: none; }
+      .meta li {
+        padding: 5px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.62);
+        border: 1px solid var(--line); color: var(--ink-2); font-size: 11.5px;
+      }
+      .card-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 48px; padding: 0 20px; border-radius: 999px;
+        text-decoration: none; font-size: 15.5px; letter-spacing: 0.02em;
+        border: 1px solid transparent; transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+      .btn:active { transform: scale(0.975); }
+      .btn svg { width: 17px; height: 17px; }
+      .btn--primary { background: var(--ink); color: #fff; box-shadow: 0 12px 26px rgba(23, 26, 33, 0.24); }
+      .btn--blue { background: linear-gradient(180deg, #2d7df0, var(--blue)); color: #fff; box-shadow: 0 12px 26px rgba(20, 105, 216, 0.26); }
+      .btn--glass {
+        background: rgba(255, 255, 255, 0.62); color: var(--ink);
+        border-color: rgba(255, 255, 255, 0.92);
+        box-shadow: inset 0 1px 0 #fff, 0 8px 20px rgba(23, 26, 33, 0.07);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .hint { position: relative; z-index: 1; margin: 12px 0 0; color: var(--ink-3); font-size: 12px; line-height: 1.65; }
+      .qr-wrap {
+        display: flex; align-items: center; gap: 20px; margin-top: 18px; padding: 20px 24px;
+        border-radius: 24px; background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.86);
+        box-shadow: inset 0 1px 0 #fff, 0 10px 28px rgba(23, 26, 33, 0.06);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      .qr-wrap img { width: 92px; height: 92px; border-radius: 12px; background: #fff; padding: 7px; }
+      .qr-copy strong { display: block; font-weight: 400; font-size: 16px; margin-bottom: 4px; }
+      .qr-copy span { color: var(--ink-2); font-size: 12.5px; line-height: 1.6; }
+      .foot { margin-top: 42px; text-align: center; color: var(--ink-3); font-size: 12px; line-height: 1.8; }
+      .foot a { color: var(--ink-2); text-underline-offset: 3px; }
+      @media (max-width: 780px) {
+        .shell { padding: 20px 16px calc(44px + env(safe-area-inset-bottom)); }
+        .hero { padding: 42px 0 18px; }
+        .cards { grid-template-columns: 1fr; gap: 14px; }
+        .card { padding: 22px; border-radius: 26px; }
+        .brand .wordmark { width: 122px; }
+        .top-link { padding: 0 13px; font-size: 13px; }
+        .qr-wrap { padding: 16px; gap: 15px; }
+        .qr-wrap img { width: 82px; height: 82px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <a class="brand" href="/" aria-label="RouteFlow 首页">
+          <img src="/icons/icon-192.png" alt="" />
+          <svg class="wordmark" viewBox="5 7 377 87" role="img" aria-label="RouteFlow">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2">
+              <path d="M15 82 C21 73 32 47 47 21" />
+              <path d="M13 40 C31 16 66 12 75 25 C86 42 60 51 38 51 C50 52 54 77 65 77 C70 78 76 72 82 66" />
+              <path d="M82 66 C85 54 98 52 101 59 C106 69 95 80 87 76 C78 73 83 58 95 55 C104 52 105 64 114 59 C110 69 107 78 114 77 C122 76 129 64 134 55 C127 69 125 77 132 76 C144 75 152 55 156 44 C159 35 161 29 159 31 C153 37 143 67 145 73 C147 83 161 73 167 65 C177 64 184 58 180 54 C174 49 164 61 166 70 C169 82 186 75 196 65" />
+              <path d="M140 50 Q150 46 169 46" />
+              <path d="M198 83 C208 67 219 38 229 21 C233 14 217 21 213 24 C221 20 247 15 268 18" />
+              <path d="M205 51 Q223 46 243 49" />
+              <path d="M240 75 C250 68 262 49 268 35 C277 13 268 15 260 34 C252 52 245 76 256 77 C264 78 272 68 275 61 C283 50 294 52 295 61 C297 70 287 79 280 77 C272 75 272 64 280 57 C286 51 295 52 301 58 C305 62 312 58 315 54 C310 64 307 77 313 77 C321 77 327 61 332 54 C328 65 325 77 332 77 C342 76 350 61 354 55 C357 52 356 58 355 61 C360 65 369 60 374 56" />
+            </g>
+          </svg>
+        </a>
+        <a class="top-link" href="/">
+          打开 RouteFlow
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </header>
+
+      <section class="hero">
+        <span class="eyebrow"><i></i>RouteFlow · Android 安装</span>
+        <h1>把旅程装进安卓手机</h1>
+        <p>下载 RouteFlow 安卓安装包。安装后联网使用账号、地图、留痕和 AI 功能。</p>
+      </section>
+
+      <section class="cards" aria-label="Android 下载">
+        <article class="card card--android">
+          <div class="card-head">
+            <span class="plat-icon plat-icon--android" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 10.5a5 5 0 0 1 10 0v5.6a1.4 1.4 0 0 1-1.4 1.4H8.4A1.4 1.4 0 0 1 7 16.1z"/>
+                <path d="m8.4 6.7-1.1-1.9M15.6 6.7l1.1-1.9"/>
+                <circle cx="10" cy="10.2" r=".65" fill="currentColor" stroke="none"/>
+                <circle cx="14" cy="10.2" r=".65" fill="currentColor" stroke="none"/>
+                <path d="M10 17.5v2M14 17.5v2"/>
+              </svg>
+            </span>
+            <div>
+              <h2>Android</h2>
+            </div>
+          </div>
+          <ul class="meta">
+            <li>版本 1.0.3</li>
+            <li id="apk-size">2.4 MB</li>
+            <li>Android 7.0+</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn--primary" href="/download/RouteFlow-Judge.apk" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+              下载 Android 版
+            </a>
+          </div>
+          <p class="hint">安装时如提示「未知来源」，请允许浏览器安装应用。需要联网使用账号、地图和 AI 功能。</p>
+        </article>
+      </section>
+
+      <section class="qr-wrap" aria-label="扫码打开下载页">
+        <img src="/download/routeflow-qr.svg" alt="RouteFlow 下载页二维码" />
+        <div class="qr-copy">
+          <strong>电脑上打开？扫码给安卓手机</strong>
+          <span>二维码指向本页，用安卓手机扫码即可下载 APK。</span>
+        </div>
+      </section>
+
+      <footer class="foot">
+        RouteFlow · Record Your Journey<br />
+        <a href="/">打开网页版</a> · <a href="/download/RouteFlow-Judge.apk" download>Android APK</a>
+      </footer>
+    </main>
+
+  </body>
+</html>

@@ -1,0 +1,372 @@
+/* ============================================================
+   RouteFlow · Apple motion layer
+   One shared spring language for arrivals, departures and theme
+   changes. Imported last so it refines every feature surface.
+   ============================================================ */
+
+:root {
+  --rf-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --rf-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --rf-exit: cubic-bezier(0.4, 0, 1, 1);
+  --rf-motion-fast: 200ms;
+  --rf-motion-base: 320ms;
+  --rf-motion-slow: 460ms;
+}
+
+/* Route changes: the outgoing screen recedes while the incoming one settles
+   into place. The browser snapshots keep fixed maps and tab bars intact. */
+::view-transition-old(root) {
+  animation: rf-view-out 220ms var(--rf-exit) both;
+}
+
+::view-transition-new(root) {
+  animation: rf-view-in 440ms var(--rf-settle) both;
+}
+
+::view-transition-group(root) {
+  animation-duration: 440ms;
+  animation-timing-function: var(--rf-settle);
+}
+
+@keyframes rf-view-out {
+  to {
+    opacity: 0;
+    transform: scale(0.986);
+    filter: blur(5px);
+  }
+}
+
+@keyframes rf-view-in {
+  from {
+    opacity: 0;
+    transform: scale(1.008);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* In-page surfaces that swap contents (Explore result/hint/detail cards).
+   These wrappers do not own fixed-position descendants, so a little depth is
+   safe here. */
+.rf-explore__results,
+.rf-explore__place,
+.rf-explore__panel-state,
+.rf-explore__hint {
+  animation: rf-surface-in 420ms var(--rf-settle) both;
+}
+
+.rf-explore__result {
+  animation: rf-row-in 420ms var(--rf-settle) both;
+}
+
+.rf-explore__result:nth-child(2) { animation-delay: 35ms; }
+.rf-explore__result:nth-child(3) { animation-delay: 70ms; }
+.rf-explore__result:nth-child(4) { animation-delay: 105ms; }
+.rf-explore__result:nth-child(5) { animation-delay: 140ms; }
+.rf-explore__result:nth-child(6) { animation-delay: 175ms; }
+
+@keyframes rf-surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.988);
+    filter: blur(4px);
+  }
+}
+
+@keyframes rf-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+/* Public traveller profile */
+.rf-account__hero {
+  animation: rf-surface-in 520ms var(--rf-settle) both;
+}
+
+.rf-account__traces {
+  animation: rf-surface-in 520ms var(--rf-settle) 80ms both;
+}
+
+.rf-account__trace {
+  animation: rf-row-in 420ms var(--rf-settle) both;
+}
+
+.rf-account__trace:nth-of-type(2) { animation-delay: 40ms; }
+.rf-account__trace:nth-of-type(3) { animation-delay: 80ms; }
+.rf-account__trace:nth-of-type(4) { animation-delay: 120ms; }
+.rf-account__trace:nth-of-type(5) { animation-delay: 160ms; }
+
+.rf-account__state {
+  animation: rf-surface-in 380ms var(--rf-settle) both;
+}
+
+/* Account sheet contents */
+.rf-auth__identity,
+.rf-auth__account-actions,
+.rf-auth__tabs {
+  animation: rf-surface-in 400ms var(--rf-settle) both;
+}
+
+.rf-auth__form {
+  animation: rf-surface-in 440ms var(--rf-settle) 40ms both;
+}
+
+.rf-auth__account-actions {
+  animation-delay: 60ms;
+}
+
+/* The tab bar selection glides on a soft glass pill; the icon only settles a
+   hair, so a tab tap never feels like a hard snap. */
+.rf-tabbar__pill {
+  position: absolute;
+  /* A larger glass lens wraps both the icon and label. */
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  z-index: 0;
+  width: calc((100% - 12px) / 5);
+  border: 0.5px solid rgba(255, 255, 255, 0.86);
+  border-radius: 22px;
+  background:
+    radial-gradient(82% 74% at 28% 10%, rgba(255, 255, 255, 0.94), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(221, 238, 255, 0.3));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+    0 6px 18px rgba(20, 35, 60, 0.09);
+  -webkit-backdrop-filter: blur(20px) saturate(210%) brightness(1.05);
+  backdrop-filter: blur(20px) saturate(210%) brightness(1.05);
+  pointer-events: none;
+  transform: translateX(calc(var(--rf-tabbar-index, 0) * 100%));
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] .rf-tabbar__pill {
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(82% 74% at 28% 10%, rgba(255, 255, 255, 0.18), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(130, 170, 255, 0.05));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* A liquid-glass lens blooms exactly where the user taps the tab strip.
+   Web cannot do UIKit's native refraction, so the lens is approximated with
+   layered translucency, a strong backdrop blur and two specular highlights. */
+.rf-tabbar__tap-lens {
+  position: absolute;
+  z-index: 2;
+  width: 78px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  border-radius: 27px;
+  pointer-events: none;
+  background:
+    radial-gradient(72% 62% at 28% 14%, rgba(255, 255, 255, 0.96), transparent 64%),
+    radial-gradient(105% 96% at 72% 96%, rgba(90, 163, 255, 0.36), transparent 68%),
+    linear-gradient(135deg, rgba(225, 240, 255, 0.48), rgba(255, 255, 255, 0.12));
+  border: 1.2px solid rgba(255, 255, 255, 1);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.4),
+    0 0 0 1px rgba(76, 145, 240, 0.18),
+    0 0 22px rgba(122, 182, 255, 0.24),
+    0 12px 30px rgba(24, 35, 58, 0.24);
+  -webkit-backdrop-filter: blur(4px) saturate(240%) brightness(1.14);
+  backdrop-filter: blur(4px) saturate(240%) brightness(1.14);
+  animation: rf-tab-lens-in 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.rf-tabbar__tap-lens::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.48),
+    transparent 28%,
+    transparent 70%,
+    rgba(255, 255, 255, 0.2)
+  );
+}
+
+.rf-tabbar__tap-lens::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 7px;
+  width: 14px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  filter: blur(2px);
+  transform: rotate(-22deg);
+}
+
+@keyframes rf-tab-lens-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.42, 0.5);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08, 0.96);
+  }
+  52% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+}
+
+html[data-native-glass="true"] .rf-tabbar__pill,
+html[data-native-glass="true"] .rf-tabbar__tap-lens {
+  display: none !important;
+}
+
+html[data-native-glass="true"] .rf-tabbar__item .rf-tabbar__icon,
+html[data-native-glass="true"] .rf-tabbar__item .rf-tabbar__label {
+  visibility: hidden;
+}
+
+html[data-theme="dark"] .rf-tabbar__tap-lens {
+  background:
+    radial-gradient(70% 62% at 30% 18%, rgba(255, 255, 255, 0.24), transparent 62%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.025));
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="dark"] .rf-tabbar__tap-lens::after {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+html[data-reduce-motion="true"] .rf-tabbar__tap-lens {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-tabbar__tap-lens {
+    display: none;
+  }
+}
+
+html[data-theme="dark"] .rf-tabbar__pill {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 10px rgba(0, 0, 0, 0.24);
+}
+
+.rf-tabbar__item {
+  --liquid-press-scale: 0.975;
+  --liquid-release-scale: 1.004;
+  position: relative;
+  z-index: 1;
+  transition: color 240ms var(--tt-ease-standard);
+}
+
+.rf-tabbar__item .rf-tabbar__icon {
+  transition: transform 240ms var(--tt-ease-emphasized);
+}
+
+.rf-tabbar__item:active .rf-tabbar__icon {
+  transform: scale(0.9);
+}
+
+/* Keep the page swap quiet: the liquid pill is the only travelling element,
+   so the icon and page never fight it with a second bounce. */
+.rf-tab-page-enter {
+  animation: rf-tab-page-in 180ms ease both;
+}
+
+@keyframes rf-tab-page-in {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+/* Theme switching uses a soft crossfade; the View Transition snapshot is
+   driven from SettingsPage. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+html[data-reduce-motion="true"] .rf-explore__results,
+html[data-reduce-motion="true"] .rf-explore__place,
+html[data-reduce-motion="true"] .rf-explore__panel-state,
+html[data-reduce-motion="true"] .rf-explore__hint,
+html[data-reduce-motion="true"] .rf-explore__result,
+html[data-reduce-motion="true"] .rf-account__hero,
+html[data-reduce-motion="true"] .rf-account__traces,
+html[data-reduce-motion="true"] .rf-account__trace,
+html[data-reduce-motion="true"] .rf-auth__identity,
+html[data-reduce-motion="true"] .rf-auth__account-actions,
+html[data-reduce-motion="true"] .rf-auth__tabs,
+html[data-reduce-motion="true"] .rf-auth__form,
+html[data-reduce-motion="true"] .rf-tabbar__item.is-active .rf-tabbar__icon {
+  animation: none !important;
+}
+
+html[data-reduce-motion="true"] .rf-tabbar__pill {
+  transition: none !important;
+}
+
+html[data-reduce-motion="true"] .rf-tab-page-enter {
+  animation: none !important;
+}
+
+html[data-reduce-motion="true"] ::view-transition-old(root),
+html[data-reduce-motion="true"] ::view-transition-new(root),
+html[data-reduce-motion="true"] ::view-transition-group(root) {
+  animation-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-explore__results,
+  .rf-explore__place,
+  .rf-explore__panel-state,
+  .rf-explore__hint,
+  .rf-explore__result,
+  .rf-account__hero,
+  .rf-account__traces,
+  .rf-account__trace,
+  .rf-auth__identity,
+  .rf-auth__account-actions,
+  .rf-auth__tabs,
+  .rf-auth__form,
+  .rf-tabbar__item.is-active .rf-tabbar__icon {
+    animation: none !important;
+  }
+
+  .rf-tabbar__pill {
+    transition: none !important;
+  }
+
+  .rf-tab-page-enter {
+    animation: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(root) {
+    animation-duration: 0.001ms !important;
+  }
+}

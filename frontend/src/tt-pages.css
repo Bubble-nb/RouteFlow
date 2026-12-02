@@ -1,0 +1,1340 @@
+/* ============================================================
+   RouteFlow — secondary page visual layer
+   Trip / execution surfaces, loaded after tt.css.
+   ============================================================ */
+
+/* ---------- Trip / roadbook ---------- */
+
+.rf-trip {
+  background: var(--tt-bg);
+}
+
+.rf-top.rf-glass {
+  height: 50px;
+  background: var(--tt-glass-regular-bg);
+  border: 1px solid var(--tt-glass-border);
+  box-shadow: var(--tt-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+}
+
+html[data-theme="dark"] .rf-top.rf-glass {
+  background: var(--tt-glass-regular-bg);
+  border-color: var(--tt-glass-border);
+}
+
+.rf-top__title {
+  overflow: hidden;
+  padding: 0 6px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--tt-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rf-day-switch.rf-glass {
+  top: calc(env(safe-area-inset-top) + 74px);
+  padding: 4px;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-glass-regular-bg);
+  border: 1px solid var(--tt-glass-border);
+  box-shadow: 0 6px 20px rgba(24, 35, 58, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+html[data-theme="dark"] .rf-day-switch.rf-glass {
+  background: var(--tt-glass-regular-bg);
+  border-color: var(--tt-glass-border);
+}
+
+.rf-day-switch__inner {
+  min-height: 30px;
+}
+
+.rf-day-switch button {
+  min-height: 30px;
+  padding: 0 13px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.015em;
+  color: var(--tt-text-secondary);
+}
+
+.rf-day-switch button.is-active {
+  color: var(--tt-accent);
+}
+
+.rf-day-switch__goo {
+  background: rgba(52, 120, 246, 0.25);
+}
+
+.rf-day-switch__liquid {
+  background: var(--tt-surface);
+  border: 0.5px solid var(--tt-separator);
+  box-shadow: 0 2px 8px rgba(24, 35, 58, 0.1);
+}
+
+.rf-sheet {
+  border-radius: var(--tt-radius-sheet);
+  border-top: 1px solid var(--tt-glass-border);
+  background: rgba(252, 253, 255, 0.92);
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.82),
+    0 -20px 50px rgba(24, 35, 58, 0.14);
+  -webkit-backdrop-filter: blur(30px) saturate(165%);
+  backdrop-filter: blur(30px) saturate(165%);
+}
+
+html[data-theme="dark"] .rf-sheet {
+  background: rgba(24, 26, 31, 0.94);
+  border-top-color: var(--tt-glass-border);
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.36);
+}
+
+.rf-sheet__grab span {
+  background: rgba(95, 100, 109, 0.3);
+}
+
+.rf-sheet.is-dragging .rf-sheet__grab span {
+  background: rgba(95, 100, 109, 0.46);
+}
+
+.rf-sheet__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--tt-text-primary);
+}
+
+.rf-sheet__stats {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.015em;
+}
+
+.rf-sheet__route-note {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.015em;
+}
+
+.rf-sheet__retry {
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.rf-sheet__scroll {
+  padding: 0 18px 8px;
+}
+
+.rf-sheet__actions {
+  padding: 10px 18px calc(14px + env(safe-area-inset-bottom));
+  border-top: 0.5px solid var(--tt-separator);
+  background: rgba(250, 251, 253, 0.88);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+
+html[data-theme="dark"] .rf-sheet__actions {
+  background: rgba(27, 29, 34, 0.9);
+}
+
+.rf-sheet__actions .rf-btn--primary {
+  background: var(--tt-accent);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--tt-shadow-active);
+}
+
+.rf-sheet__actions .rf-btn--secondary {
+  background: var(--tt-surface-secondary);
+  border-color: transparent;
+  color: var(--tt-text-primary);
+}
+
+.rf-stop {
+  grid-template-columns: 42px 26px minmax(0, 1fr);
+  padding: 11px 0 15px;
+}
+
+.rf-stop__time {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.rf-stop__rail::before {
+  background: var(--tt-separator);
+}
+
+.rf-stop__dot {
+  border-color: var(--tt-separator);
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+}
+
+.rf-stop__dot--current {
+  background: var(--tt-accent);
+  color: #fff;
+  box-shadow: 0 0 0 5px rgba(52, 120, 246, 0.12);
+}
+
+.rf-stop__dot--visited {
+  color: var(--tt-success);
+  border-color: rgba(46, 173, 114, 0.4);
+}
+
+.rf-stop__dot--next {
+  color: var(--tt-accent);
+  border-color: rgba(52, 120, 246, 0.42);
+}
+
+.rf-stop__name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: var(--tt-text-primary);
+}
+
+.rf-stop__transfer {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.015em;
+}
+
+.rf-stop__transfer svg {
+  color: var(--tt-text-secondary);
+}
+
+.rf-timeline li.is-focused .rf-stop__name {
+  color: var(--tt-accent);
+}
+
+.rf-timeline li.is-focused .rf-stop__dot {
+  box-shadow:
+    0 0 0 5px rgba(52, 120, 246, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Travel execution ---------- */
+
+.rf-exec-app {
+  background: var(--tt-bg);
+}
+
+.rf-exec {
+  padding-top: calc(env(safe-area-inset-top) + 18px);
+}
+
+.rf-exec__brand {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rf-exec__eyebrow {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.rf-exec__title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--tt-text-primary);
+}
+
+.rf-exec__progress-copy {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.015em;
+}
+
+.rf-exec__progress-copy strong {
+  color: var(--tt-text-primary);
+  font-size: 21px;
+}
+
+.rf-exec__bar {
+  background: rgba(95, 100, 109, 0.12);
+}
+
+.rf-exec__bar span {
+  background: var(--tt-accent);
+}
+
+.rf-exec__days {
+  gap: 3px;
+  padding: 4px;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-surface-secondary);
+}
+
+.rf-exec__days button {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: var(--tt-radius-pill);
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.015em;
+}
+
+.rf-exec__days button.is-active {
+  background: var(--tt-surface);
+  color: var(--tt-accent);
+  box-shadow: 0 2px 8px rgba(24, 35, 58, 0.08);
+}
+
+.rf-exec__next {
+  padding: 19px 17px 16px;
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-exec__label {
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+
+.rf-exec__status {
+  padding: 3px 9px;
+  color: var(--tt-text-secondary);
+  background: var(--tt-surface-secondary);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+}
+
+.rf-exec__status--en_route {
+  color: var(--tt-accent);
+  background: var(--tt-accent-soft);
+}
+
+.rf-exec__status--visited {
+  color: var(--tt-success);
+  background: rgba(46, 173, 114, 0.1);
+}
+
+.rf-exec__stop-name {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: var(--tt-text-primary);
+}
+
+.rf-exec__address,
+.rf-exec__meta,
+.rf-exec__note {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: 0.015em;
+}
+
+.rf-exec__meta svg {
+  color: var(--tt-accent);
+}
+
+.rf-exec__note {
+  background: var(--tt-surface-secondary);
+}
+
+.rf-exec__navigate {
+  height: 54px;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-accent);
+  box-shadow: var(--tt-shadow-active);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.rf-exec__actions .rf-btn--secondary {
+  background: var(--tt-surface-secondary);
+  border-color: transparent;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.rf-exec__skip,
+.rf-exec__fallback {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+}
+
+.rf-exec__done {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-exec__done-icon {
+  background: rgba(46, 173, 114, 0.1);
+  color: var(--tt-success);
+}
+
+.rf-exec__done h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-exec__done-copy {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-exec__list-head h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-exec__list-head > span {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+}
+
+.rf-exec__list {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-exec-stop {
+  border-top-color: var(--tt-separator);
+}
+
+.rf-exec-stop.is-active {
+  background: var(--tt-accent-soft);
+}
+
+.rf-exec-stop__name {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  letter-spacing: 0.015em;
+  color: var(--tt-text-primary);
+}
+
+.rf-exec-stop__meta {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.015em;
+}
+
+.rf-exec-stop__index {
+  color: var(--tt-text-tertiary);
+  font-size: 11px;
+}
+
+.rf-exec-stop__status {
+  border-color: var(--tt-separator);
+  color: var(--tt-text-secondary);
+}
+
+.rf-exec-stop__restore {
+  border-color: var(--tt-separator);
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12px;
+}
+
+/* ---------- Home / journeys ---------- */
+
+.rf-home-app {
+  background: var(--tt-bg);
+  color: var(--tt-text-primary);
+}
+
+.rf-home-app .rf-home {
+  background: transparent;
+}
+
+.rf-home-app .rf-home__topo {
+  stroke: var(--tt-accent);
+  opacity: 0.055;
+}
+
+.rf-home-app .rf-brand {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.rf-home-app .rf-brand--mark {
+  width: 84px;
+  color: var(--tt-text-primary);
+}
+
+.rf-home-app .rf-brand--mark .rf-wordmark {
+  width: 100%;
+  height: auto;
+}
+
+.rf-home-app .rf-brand--mark .rf-wordmark path {
+  stroke-width: 7;
+}
+
+.rf-home-app .rf-home__date {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  letter-spacing: 0.025em;
+}
+
+.rf-home-app .rf-home__title {
+  font-family: var(--font-display);
+  font-size: 35px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--tt-text-primary);
+}
+
+.rf-home-app .rf-trip-card {
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  border: 0.5px solid var(--tt-separator);
+  box-shadow: var(--tt-shadow-card);
+  --rf-mini-bg: var(--tt-surface-secondary);
+  --rf-mini-grid: rgba(255, 255, 255, 0.82);
+  --rf-mini-route: var(--tt-accent);
+  --rf-mini-casing: rgba(255, 255, 255, 0.92);
+  --rf-mini-dot-ring: #fff;
+}
+
+.rf-home-app .rf-trip-card__title {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-home-app .rf-trip-card__meta {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: 0.015em;
+}
+
+.rf-home-app .rf-trip-card__map {
+  background: var(--tt-surface-secondary);
+  border-color: var(--tt-separator);
+}
+
+html[data-theme="dark"] .rf-home-app .rf-trip-card {
+  --rf-mini-bg: #22262c;
+  --rf-mini-grid: rgba(255, 255, 255, 0.08);
+  --rf-mini-casing: rgba(16, 18, 22, 0.5);
+}
+
+.rf-home-app .rf-trip-card__foot {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.rf-home-app .rf-trip-card__bar {
+  background: rgba(95, 100, 109, 0.12);
+}
+
+.rf-home-app .rf-trip-card__bar span {
+  background: var(--tt-accent);
+}
+
+.rf-home-app .rf-section__label {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.rf-home-app .rf-section__more {
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.rf-home-app .rf-list {
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-home-app .rf-row + .rf-row::before {
+  background: var(--tt-separator);
+}
+
+.rf-home-app .rf-row__thumb {
+  background: var(--tt-surface-secondary);
+  border-radius: 12px;
+  --rf-mini-bg: var(--tt-surface-secondary);
+  --rf-mini-grid: rgba(255, 255, 255, 0.82);
+  --rf-mini-route: var(--tt-accent);
+}
+
+.rf-home-app .rf-row__title {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.015em;
+}
+
+.rf-home-app .rf-row__meta {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.rf-home-app .rf-chev {
+  color: var(--tt-text-tertiary);
+}
+
+.rf-home-app .rf-search__shell {
+  border: 1px solid var(--tt-glass-border);
+  background: var(--tt-glass-regular-bg);
+  box-shadow: var(--tt-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  color: var(--tt-text-primary);
+}
+
+.rf-home-app .rf-search__goo {
+  background: rgba(52, 120, 246, 0.14);
+}
+
+.rf-home-app .rf-search__icon {
+  color: var(--tt-text-primary);
+}
+
+.rf-home-app .rf-search__input {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.rf-home-app .rf-search__input::placeholder {
+  color: var(--tt-text-secondary);
+}
+
+.rf-home-app .rf-search__results {
+  border: 1px solid var(--tt-glass-border);
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface);
+  filter: drop-shadow(0 8px 24px rgba(24, 35, 58, 0.12));
+}
+
+.rf-home-app .rf-search__result-label {
+  font-family: var(--font-display);
+}
+
+.rf-home-app .rf-search__result-meta {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+}
+
+.rf-home-app .rf-fab {
+  color: var(--tt-accent);
+  background: var(--tt-glass-regular-bg);
+  border: 1px solid var(--tt-glass-border);
+  box-shadow: var(--tt-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+}
+
+.rf-home-app .rf-empty {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--tt-glass-border);
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.12)),
+    rgba(255, 255, 255, 0.14);
+  box-shadow:
+    var(--tt-glass-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(32px) saturate(195%);
+  backdrop-filter: blur(32px) saturate(195%);
+}
+
+.rf-home-app .rf-empty::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -84px;
+  right: -48px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 122, 255, 0.2), transparent 68%);
+  pointer-events: none;
+}
+
+.rf-home-app .rf-empty::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+  pointer-events: none;
+}
+
+.rf-home-app .rf-empty__action {
+  position: relative;
+  overflow: hidden;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  border-radius: var(--tt-radius-pill);
+  background: linear-gradient(
+    180deg,
+    rgba(76, 156, 255, 0.9),
+    rgba(0, 113, 235, 0.82)
+  );
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 66, 160, 0.18),
+    0 9px 24px rgba(0, 106, 232, 0.24);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  transition:
+    transform 220ms var(--tt-ease-emphasized),
+    filter 220ms ease;
+}
+
+.rf-home-app .rf-empty__action::after {
+  content: "";
+  position: absolute;
+  inset: 1px 1px auto;
+  height: 48%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), transparent);
+  pointer-events: none;
+}
+
+.rf-home-app .rf-empty__action:active {
+  transform: scale(0.965);
+  filter: brightness(0.97);
+}
+
+html[data-theme="dark"] .rf-home-app .rf-empty {
+  border-color: rgba(255, 255, 255, 0.13);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.025)),
+    rgba(255, 255, 255, 0.02);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] .rf-home-app .rf-empty::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+}
+
+/* ------------------------------------------------------------------
+   Bridge the original RouteFlow tokens to the RouteFlow system so
+   untouched flow pages inherit the same Apple-inspired palette.
+   ------------------------------------------------------------------ */
+
+:root {
+  --color-paper: var(--tt-bg);
+  --color-surface: var(--tt-surface);
+  --color-ink: var(--tt-text-primary);
+  --color-ink-2: var(--tt-text-secondary);
+  --color-ink-3: var(--tt-text-tertiary);
+  --color-hairline: var(--tt-separator);
+  --color-accent: var(--tt-accent);
+  --color-success: var(--tt-success);
+  --color-warning: var(--tt-warning);
+  --color-danger: var(--tt-danger);
+}
+
+body {
+  background: #e9ebef;
+  color: var(--tt-text-primary);
+}
+
+html[data-theme="dark"] body {
+  background: #08090b;
+}
+
+/* Restrained regular glass for functional surfaces across flow pages. */
+.rf-glass {
+  background: var(--tt-glass-regular-bg);
+  border: 0.5px solid var(--tt-glass-border);
+  box-shadow: var(--tt-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+}
+
+.rf-glass::before {
+  opacity: 0.32;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rf-glass,
+  .rf-tabbar {
+    background: rgba(250, 251, 253, 0.96);
+  }
+}
+
+/* ---------- Subtle route-level motion ---------- */
+
+@keyframes tt-page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tt-tab-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  62% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.rf-home-app,
+.rf-records-app,
+.rf-community-app,
+.rf-profile-app {
+  animation: tt-page-fade 220ms var(--tt-ease-standard) both;
+}
+
+.rf-tabbar__item.is-active .rf-tabbar__icon {
+  animation: tt-tab-pop 240ms var(--tt-ease-emphasized) both;
+}
+
+html[data-reduce-motion="true"] .rf-home-app,
+html[data-reduce-motion="true"] .rf-records-app,
+html[data-reduce-motion="true"] .rf-community-app,
+html[data-reduce-motion="true"] .rf-profile-app,
+html[data-reduce-motion="true"] .rf-tabbar__item.is-active .rf-tabbar__icon {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-home-app,
+  .rf-records-app,
+  .rf-community-app,
+  .rf-profile-app,
+  .rf-tabbar__item.is-active .rf-tabbar__icon {
+    animation: none !important;
+  }
+}
+
+/* ---------- Desktop roadbook: map + list side panel ---------- */
+
+@media (min-width: 1024px) {
+  .rf-trip {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    margin: 0;
+    background: var(--tt-bg);
+  }
+
+  .rf-trip .rf-map {
+    right: 400px;
+  }
+
+  .rf-trip .rf-top {
+    right: 416px;
+  }
+
+  .rf-trip .rf-day-switch.rf-glass {
+    left: calc((100vw - 400px) / 2);
+  }
+
+  .rf-trip .rf-sheet {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 400px;
+    max-width: 400px;
+    height: 100dvh !important;
+    max-height: none;
+    border-radius: 0;
+    border-top: 0;
+    border-left: 1px solid var(--tt-separator);
+    box-shadow: -16px 0 50px rgba(24, 35, 58, 0.1);
+    animation: none;
+    transition: none !important;
+  }
+
+  .rf-trip .rf-sheet__grab {
+    display: none;
+  }
+
+  .rf-trip .rf-sheet__header {
+    padding-top: 22px;
+  }
+
+  .rf-trip .rf-sheet__actions {
+    padding-bottom: 20px;
+  }
+}
+
+/* ---------- Desktop primary shell ---------- */
+
+.rf-desktop-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .rf-tabbar {
+    display: none;
+  }
+
+  .rf-desktop-rail {
+    position: fixed;
+    left: 18px;
+    top: 50%;
+    z-index: 235;
+    width: 64px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transform: translateY(-50%);
+    border-radius: 24px;
+    background: var(--tt-glass-regular-bg);
+    border: 1px solid var(--tt-glass-border);
+    box-shadow: var(--tt-glass-shadow);
+    -webkit-backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+    backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  }
+
+  .rf-desktop-rail__mark {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--tt-accent);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(52, 120, 246, 0.24);
+  }
+
+  .rf-desktop-rail nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .rf-desktop-rail button {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: var(--tt-text-secondary);
+    transition:
+      background-color 160ms var(--tt-ease-standard),
+      color 160ms var(--tt-ease-standard);
+  }
+
+  .rf-desktop-rail button:hover {
+    background: var(--tt-surface-secondary);
+    color: var(--tt-text-primary);
+  }
+
+  .rf-desktop-rail button.is-active {
+    background: var(--tt-accent-soft);
+    color: var(--tt-accent);
+  }
+
+  .rf-tabs-content {
+    width: auto;
+    max-width: none;
+    min-height: 100dvh;
+    margin: 0;
+    padding-left: 100px;
+    overflow: visible;
+    background: var(--tt-bg);
+    box-shadow: none;
+  }
+
+  .rf-tabs-content > .rf-app {
+    width: 100%;
+    max-width: 780px;
+    height: 100dvh;
+    margin: 0 auto;
+    background: var(--tt-bg);
+  }
+
+  .rf-tabs-content > .rf-explore-app {
+    max-width: none;
+  }
+
+  body:has(.rf-desktop-rail) .rf-home {
+    padding-bottom: 36px;
+  }
+
+  .rf-home-app .rf-fab {
+    bottom: 34px;
+  }
+
+  .rf-records {
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .rf-profile {
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .rf-community {
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.rf-desktop-rail) .rf-toast,
+  body:has(.rf-desktop-rail) .rf-update-pill {
+    bottom: 24px;
+  }
+
+  /* Explore becomes a wide map with a light functional layer at its edge. */
+  .rf-explore-app .rf-explore__top {
+    right: auto;
+    width: min(440px, calc(100% - 48px));
+    left: 24px;
+  }
+
+  .rf-explore-app .rf-explore__locate {
+    top: calc(env(safe-area-inset-top) + 145px);
+    right: 24px;
+  }
+
+  .rf-explore-app .rf-explore__panel {
+    left: 24px;
+    right: auto;
+    bottom: 24px;
+    width: min(420px, calc(100% - 48px));
+  }
+}
+
+/* ---------- Visual audit fixes ---------- */
+
+/* Keep AMap's attribution inside the map stacking context so it can never
+   paint above the routebook sheet or the floating tab bar. */
+.rf-map,
+.rf-explore-map {
+  z-index: 0;
+  isolation: isolate;
+}
+
+/* The cards' mini route must follow the RouteFlow accent, not the old ink. */
+.rf-home-app .rf-mini {
+  --rf-mini-bg: var(--tt-surface-secondary);
+  --rf-mini-grid: rgba(255, 255, 255, 0.82);
+  --rf-mini-casing: rgba(255, 255, 255, 0.92);
+  --rf-mini-route: var(--tt-accent);
+  --rf-mini-dot-ring: #fff;
+}
+
+html[data-theme="dark"] .rf-home-app .rf-mini {
+  --rf-mini-bg: #22262c;
+  --rf-mini-grid: rgba(255, 255, 255, 0.08);
+  --rf-mini-casing: rgba(16, 18, 22, 0.5);
+  --rf-mini-route: #7fb3cf;
+  --rf-mini-dot-ring: #141210;
+}
+
+/* The empty home state gets one real navigation entry instead of a blank
+   half-screen with no purpose. */
+.rf-home__history-row {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 9px 13px;
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  text-align: left;
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-home__history-row > span:first-of-type {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--tt-accent);
+  background: var(--tt-accent-soft);
+}
+
+.rf-home__history-row strong {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.rf-home__history-row em {
+  flex: none;
+  color: var(--tt-text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.rf-home__history-row .rf-chev {
+  flex: none;
+  color: var(--tt-text-tertiary);
+}
+
+/* Desktop rail: label the compact navigation instead of leaving mystery
+   icons floating on the page. */
+@media (min-width: 1024px) {
+  .rf-desktop-rail {
+    width: 88px;
+    padding: 12px 8px;
+    gap: 12px;
+    border-radius: 28px;
+  }
+
+  .rf-desktop-rail__mark {
+    width: 42px;
+    height: 42px;
+    font-family: var(--font-ui);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .rf-desktop-rail nav {
+    width: 100%;
+    gap: 5px;
+  }
+
+  .rf-desktop-rail button {
+    width: 72px;
+    height: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 16px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .rf-desktop-rail button span {
+    line-height: 1.1;
+  }
+
+  .rf-tabs-content {
+    padding-left: 124px;
+  }
+}
+
+/* Reduce the Explore summary panel's height and make its count useful
+   information instead of another gray caption. */
+.rf-explore__hint {
+  min-height: 56px;
+}
+
+.rf-explore__hint-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.rf-explore__hint p {
+  color: var(--tt-accent);
+  font-weight: 500;
+}
+
+@media (max-width: 599px) {
+  .rf-explore__panel {
+    padding-top: 11px;
+    padding-bottom: 12px;
+  }
+}
+
+/* Refined floating tab bar: one light capsule, no oversized record orb. */
+.rf-tabbar {
+  width: min(376px, calc(100vw - 28px));
+  height: 58px;
+  padding: 4px 7px;
+  border-radius: 24px;
+  background: rgba(250, 251, 253, 0.72);
+  border: 0.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 24px rgba(24, 35, 58, 0.09);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  bottom: calc(11px + env(safe-area-inset-bottom));
+}
+
+html[data-theme="dark"] .rf-tabbar {
+  background: rgba(27, 29, 34, 0.76);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.rf-tabbar__item {
+  gap: 2px;
+  font-size: 10.5px;
+}
+
+.rf-tabbar__icon {
+  width: 24px;
+  height: 22px;
+}
+
+.rf-tabbar__item.is-record .rf-tabbar__icon {
+  width: 38px;
+  height: 38px;
+  margin-top: 0;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 4px 12px rgba(52, 120, 246, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.rf-tabbar__item.is-record.is-active .rf-tabbar__icon {
+  box-shadow:
+    0 4px 14px rgba(52, 120, 246, 0.26),
+    0 0 0 2px rgba(52, 120, 246, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+html[data-theme="dark"] .rf-tabbar__item.is-record .rf-tabbar__icon {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Desktop Home: current trip and recent/history occupy two columns instead of
+   leaving a long single-file mobile column in the middle of the viewport. */
+@media (min-width: 1024px) {
+  .rf-tabs-content > .rf-home-app {
+    max-width: 1060px;
+  }
+
+  .rf-home-app .rf-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.75fr);
+    column-gap: 28px;
+    align-content: start;
+  }
+
+  .rf-home-app .rf-home__topbar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .rf-home-app .rf-home__head {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .rf-home-app .rf-home > .rf-section:first-of-type {
+    grid-column: 1;
+    grid-row: 3;
+    margin-bottom: 0;
+  }
+
+  .rf-home-app .rf-home__history-row {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 0;
+    align-self: start;
+  }
+
+  .rf-home-app .rf-home > .rf-section:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 0;
+  }
+
+  .rf-home-app .rf-home > .rf-note {
+    grid-column: 1 / -1;
+  }
+}
+
+
+
+/* Settings group headings carry structure; keep them readable instead of
+   looking like low-contrast helper copy. */
+.rf-settings__group-label {
+  color: var(--tt-text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-edit__save-retry {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+}
+
+.rf-edit__save-retry:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

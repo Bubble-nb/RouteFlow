@@ -1,0 +1,222 @@
+/* ============================================================
+   RouteFlow — Apple typography hierarchy
+   Loaded last; WenKai display + system UI sans for body and controls.
+   ============================================================ */
+
+.rf-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+/* Page titles: large, confident, not every text is bold. */
+.rf-home__title,
+.rf-create h1,
+.rf-history__head h1,
+.rf-settings__title,
+.rf-import-page__title,
+.rf-confirm__title,
+.rf-optimize__title,
+.rf-new__title,
+.rf-edit__title,
+.rf-exec__title,
+.rf-travel-head h1,
+.rf-profile__identity h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-home__title {
+  font-size: 35px;
+  line-height: 1.18;
+}
+
+.rf-create h1,
+.rf-history__head h1,
+.rf-settings__title,
+.rf-import-page__title,
+.rf-confirm__title,
+.rf-optimize__title,
+.rf-new__title,
+.rf-edit__title {
+  line-height: 1.2;
+}
+
+/* Section and card hierarchy. */
+.rf-section__label,
+.rf-settings__group-label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-trip-card__title,
+.rf-row__title,
+.rf-sheet__title,
+.rf-map-tab__title strong,
+.rf-history-card__text h2,
+.rf-journal-card h2,
+.rf-profile-section__head h2,
+.rf-community-card h2,
+.rf-community .rf-travel-head h1,
+.rf-records .rf-travel-head h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.rf-sheet__title {
+  font-size: 22px;
+}
+
+.rf-trip-card__title {
+  font-size: 21px;
+}
+
+.rf-row__title,
+.rf-history-card__text h2 {
+  font-size: 16.5px;
+}
+
+.rf-profile__section__head h2,
+.rf-community-card h2 {
+  font-size: 21px;
+}
+
+.rf-journal-card h2 {
+  font-size: 20px;
+}
+
+/* Prominent places and stops: stronger than body, still not heavy UI text. */
+.rf-stop__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.rf-exec__stop-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-edit-stop__name,
+.rf-confirm-stop__name,
+.rf-explore__place h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.rf-explore__place h1 {
+  font-size: 24px;
+}
+
+.rf-explore__wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-explore__hint strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.rf-explore__hint p,
+.rf-explore__result small,
+.rf-explore__place p {
+  font-family: var(--font-ui);
+  letter-spacing: 0;
+}
+
+/* Major actions use the same WenKai display voice as the headings; compact
+   navigation and utility controls stay in the system UI sans. */
+.rf-btn,
+.rf-import__cancel,
+.rf-import__submit,
+.rf-explore__action,
+.rf-community-card button {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-tabbar__item {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.rf-tabbar__item.is-active {
+  font-weight: 500;
+}
+
+.rf-settings__label,
+.rf-record-field > span,
+.rf-record-location > div > span,
+.rf-edit__eyebrow,
+.rf-edit__day-date,
+.rf-optimize__label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+/* Body and supporting copy stay in the system sans stack. */
+.rf-note,
+.rf-import__privacy,
+.rf-import__file-meta,
+.rf-settings__hint,
+.rf-settings__note,
+.rf-optimize__note,
+.rf-optimize__reason,
+.rf-confirm__source,
+.rf-confirm__warnings,
+.rf-exec__address,
+.rf-exec__meta,
+.rf-exec__note,
+.rf-records-empty p {
+  font-family: var(--font-ui);
+  letter-spacing: 0;
+}
+
+/* Desktop page titles use the larger Apple scale while content width stays
+   controlled. */
+@media (min-width: 1024px) {
+  .rf-home__title,
+  .rf-create h1,
+  .rf-history__head h1,
+  .rf-settings__title,
+  .rf-profile__identity h1,
+  .rf-records .rf-travel-head h1,
+  .rf-community .rf-travel-head h1 {
+    font-size: 40px;
+    letter-spacing: 0.012em;
+  }
+
+  .rf-home__title {
+    font-size: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-tabbar__item {
+    transition: none !important;
+  }
+}
+
+
+/* Utility labels inside forms and popovers use the display face at regular
+   weight so the Chinese interface does not fall back to heavy sans. */
+.rf-field > span,
+.rf-editor__field > span,
+.rf-editor__label,
+.rf-menu button,
+.rf-context-menu button {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}

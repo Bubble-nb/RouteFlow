@@ -1,0 +1,797 @@
+/* ============================================================
+   RouteFlow — Apple-inspired Liquid Glass design layer
+   This file is loaded after v11.css and travel.css and is the
+   source of truth for the primary RouteFlow tabs.
+   ============================================================ */
+
+:root {
+  --tt-bg: #f5f6f8;
+  --tt-surface: #ffffff;
+  --tt-surface-secondary: #f0f2f5;
+  --tt-text-primary: #1c1c1e;
+  --tt-text-secondary: #5f646d;
+  --tt-text-tertiary: #858a93;
+  --tt-accent: #3478f6;
+  --tt-accent-soft: #eaf1ff;
+  --tt-success: #2ead72;
+  --tt-warning: #e49a35;
+  --tt-danger: #e45d5d;
+  --tt-separator: rgba(60, 60, 67, 0.12);
+
+  --tt-glass-regular-bg: rgba(250, 251, 253, 0.78);
+  --tt-glass-clear-bg: rgba(250, 251, 253, 0.48);
+  --tt-glass-border: rgba(255, 255, 255, 0.62);
+  --tt-glass-highlight: rgba(255, 255, 255, 0.72);
+  --tt-glass-shadow: 0 10px 34px rgba(24, 35, 58, 0.1);
+  --tt-glass-blur: 22px;
+
+  --tt-radius-xs: 8px;
+  --tt-radius-sm: 12px;
+  --tt-radius-md: 16px;
+  --tt-radius-lg: 20px;
+  --tt-radius-xl: 26px;
+  --tt-radius-pill: 999px;
+  --tt-shadow-card: 0 4px 18px rgba(28, 38, 55, 0.045);
+  --tt-shadow-floating: 0 10px 30px rgba(28, 38, 55, 0.1);
+  --tt-shadow-active: 0 8px 24px rgba(52, 120, 246, 0.22);
+  --tt-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tt-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --travel-tabbar-space: calc(94px + env(safe-area-inset-bottom));
+}
+
+html[data-theme="dark"] {
+  --tt-bg: #101216;
+  --tt-surface: #1b1d22;
+  --tt-surface-secondary: #24272d;
+  --tt-text-primary: #f5f6f8;
+  --tt-text-secondary: #a1a5ad;
+  --tt-text-tertiary: #7d828b;
+  --tt-accent-soft: rgba(52, 120, 246, 0.16);
+  --tt-separator: rgba(255, 255, 255, 0.12);
+  --tt-glass-regular-bg: rgba(27, 29, 34, 0.8);
+  --tt-glass-clear-bg: rgba(27, 29, 34, 0.56);
+  --tt-glass-border: rgba(255, 255, 255, 0.1);
+  --tt-glass-highlight: rgba(255, 255, 255, 0.1);
+  --tt-glass-shadow: 0 10px 34px rgba(0, 0, 0, 0.32);
+}
+
+.rf-tabs-shell,
+.rf-tabs-content {
+  background: var(--tt-bg);
+}
+
+.rf-travel-app {
+  background: var(--tt-bg);
+  color: var(--tt-text-primary);
+}
+
+/* Keep the phone-scale shell on wide screens, but let the surrounding page
+   read as a calm device canvas rather than a dashboard. */
+@media (min-width: 600px) {
+  .rf-tabs-shell {
+    background: #e9ebef;
+  }
+
+  html[data-theme="dark"] .rf-tabs-shell {
+    background: #08090b;
+  }
+
+  .rf-tabs-content {
+    background: var(--tt-bg);
+    box-shadow:
+      0 0 0 0.5px rgba(60, 60, 67, 0.12),
+      0 28px 90px rgba(18, 22, 30, 0.14);
+  }
+}
+
+/* ---------- Shared glass materials ---------- */
+
+.rf-glass-regular {
+  background: var(--tt-glass-regular-bg);
+  border: 1px solid var(--tt-glass-border);
+  box-shadow: var(--tt-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+}
+
+.rf-glass-clear {
+  background: var(--tt-glass-clear-bg);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow: 0 6px 22px rgba(24, 35, 58, 0.1);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+}
+
+/* ---------- Tab bar ---------- */
+
+.rf-tabbar {
+  width: min(398px, calc(100vw - 32px));
+  height: 64px;
+  padding: 6px 8px;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-glass-regular-bg);
+  border: 1px solid var(--tt-glass-border);
+  box-shadow: var(--tt-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+html[data-theme="dark"] .rf-tabbar {
+  background: var(--tt-glass-regular-bg);
+  border-color: var(--tt-glass-border);
+  box-shadow: var(--tt-glass-shadow);
+}
+
+.rf-tabbar__item {
+  gap: 3px;
+  border-radius: var(--tt-radius-md);
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.015em;
+}
+
+.rf-tabbar__item.is-active {
+  color: var(--tt-accent);
+}
+
+.rf-tabbar__icon {
+  width: 27px;
+  height: 24px;
+}
+
+.rf-tabbar__item.is-record .rf-tabbar__icon {
+  width: 44px;
+  height: 44px;
+  margin-top: -18px;
+  color: #fff;
+  background: var(--tt-accent);
+  border: 2px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 6px 18px rgba(52, 120, 246, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+html[data-theme="dark"] .rf-tabbar__item.is-record .rf-tabbar__icon {
+  border-color: var(--tt-surface);
+}
+
+.rf-tabbar__item.is-record.is-active .rf-tabbar__icon {
+  box-shadow:
+    0 8px 22px rgba(52, 120, 246, 0.34),
+    0 0 0 3px rgba(52, 120, 246, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* ---------- Explore / map ---------- */
+
+.rf-explore-app {
+  background: #dfe7ee;
+}
+
+.rf-explore__top {
+  top: calc(env(safe-area-inset-top) + 14px);
+}
+
+.rf-explore__brand {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0 0 10px 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--tt-text-primary);
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme="dark"] .rf-explore__brand {
+  background: transparent;
+  border-color: transparent;
+  color: var(--tt-text-primary);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+
+.rf-explore__wordmark {
+  font-size: 24px;
+  letter-spacing: 0.02em;
+}
+
+.rf-explore__caption {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: 0.015em;
+}
+
+.rf-explore__search {
+  height: 54px;
+  padding: 0 15px;
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-glass-regular-bg);
+  border: 1px solid var(--tt-glass-border);
+  box-shadow: var(--tt-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  color: var(--tt-text-secondary);
+}
+
+html[data-theme="dark"] .rf-explore__search {
+  background: var(--tt-glass-regular-bg);
+  border-color: var(--tt-glass-border);
+}
+
+.rf-explore__search input {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+}
+
+.rf-explore__locate {
+  top: calc(env(safe-area-inset-top) + 143px);
+  width: 50px;
+  height: 50px;
+  background: var(--tt-glass-clear-bg);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow: 0 6px 22px rgba(24, 35, 58, 0.1);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  color: var(--tt-accent);
+}
+
+html[data-theme="dark"] .rf-explore__locate {
+  background: var(--tt-glass-clear-bg);
+  border-color: var(--tt-glass-border);
+}
+
+.rf-explore__panel {
+  left: 14px;
+  right: 14px;
+  bottom: calc(var(--travel-tabbar-space) + 8px);
+  max-height: min(330px, 46dvh);
+  padding: 13px 15px 14px;
+  border-radius: var(--tt-radius-xl);
+  background: var(--tt-glass-regular-bg);
+  border: 1px solid var(--tt-glass-border);
+  box-shadow: var(--tt-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--tt-glass-blur)) saturate(165%);
+}
+
+html[data-theme="dark"] .rf-explore__panel {
+  background: var(--tt-glass-regular-bg);
+  border-color: var(--tt-glass-border);
+}
+
+.rf-explore__hint {
+  min-height: 62px;
+  gap: 11px;
+}
+
+.rf-explore__hint-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--tt-accent);
+  background: var(--tt-accent-soft);
+}
+
+.rf-explore__hint strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-explore__hint p {
+  margin-top: 3px;
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.rf-explore__place h1 {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-explore__place p {
+  font-size: 13.5px;
+}
+
+.rf-explore__result strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.rf-explore__result small {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.rf-explore__action {
+  min-height: 42px;
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.rf-explore__action--primary {
+  background: var(--tt-accent);
+  color: #fff;
+}
+
+/* Map pins use the same state language as the rest of the product. */
+.rf-explore-pin {
+  border-color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 12px rgba(24, 35, 58, 0.26);
+}
+
+/* ---------- My ---------- */
+
+.rf-profile-app {
+  background: var(--tt-bg);
+}
+
+.rf-profile {
+  padding-top: calc(env(safe-area-inset-top) + 20px);
+}
+
+.rf-profile__hero {
+  padding-bottom: 18px;
+}
+
+.rf-profile__top {
+  margin-bottom: 21px;
+}
+
+.rf-profile__identity {
+  gap: 14px;
+}
+
+.rf-profile__avatar {
+  width: 64px;
+  height: 64px;
+  font-size: 27px;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.92), transparent 32%),
+    linear-gradient(145deg, #91c4ff, var(--tt-accent) 64%, #6c62df);
+  box-shadow:
+    0 9px 24px rgba(52, 120, 246, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+.rf-profile__identity h1 {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-profile__quote {
+  margin-top: 16px;
+  font-size: 15.5px;
+  color: var(--tt-text-secondary);
+}
+
+.rf-profile-stats {
+  padding: 14px 0;
+  border-radius: 0;
+  border: 0;
+  border-top: 0.5px solid var(--tt-separator);
+  border-bottom: 0.5px solid var(--tt-separator);
+  background: transparent;
+  box-shadow: none;
+}
+
+.rf-profile-stats > div {
+  gap: 3px;
+  border-left-color: var(--tt-separator);
+}
+
+.rf-profile-stats strong {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--tt-text-primary);
+}
+
+.rf-profile-stats span {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.rf-profile-section {
+  margin-top: 28px;
+}
+
+.rf-profile-section__head {
+  margin-bottom: 9px;
+}
+
+.rf-profile-section__head h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-profile-cities {
+  gap: 7px;
+}
+
+.rf-profile-cities span {
+  min-height: 32px;
+  padding: 0 12px;
+  background: var(--tt-surface);
+  border: 0.5px solid var(--tt-separator);
+  border-radius: var(--tt-radius-pill);
+  font-size: 13px;
+  color: var(--tt-text-primary);
+}
+
+.rf-profile-badges {
+  gap: 7px;
+}
+
+.rf-profile-badge {
+  gap: 5px;
+  padding: 10px 4px 9px;
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-secondary);
+}
+
+.rf-profile-badge > span {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+}
+
+.rf-profile-badge strong {
+  font-size: 11.5px;
+}
+
+.rf-profile-badge.is-unlocked {
+  color: var(--tt-accent);
+  background: var(--tt-accent-soft);
+}
+
+.rf-profile-badge.is-unlocked > span {
+  color: var(--tt-accent);
+  background: transparent;
+}
+
+.rf-profile-links {
+  margin-top: 28px;
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
+  border: 0.5px solid var(--tt-separator);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-profile-links button {
+  min-height: 58px;
+  gap: 12px;
+  padding: 9px 13px;
+}
+
+.rf-profile-links__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--tt-accent);
+  background: var(--tt-accent-soft);
+}
+
+.rf-profile-links button > strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+/* ---------- Community ---------- */
+
+.rf-community-app {
+  background: var(--tt-bg);
+}
+
+.rf-community {
+  padding-top: calc(env(safe-area-inset-top) + 26px);
+}
+
+.rf-community .rf-travel-head {
+  margin-bottom: 16px;
+}
+
+.rf-community .rf-travel-head h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-community .rf-travel-head p {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--tt-text-primary);
+  letter-spacing: 0.02em;
+}
+
+.rf-community-card {
+  position: relative;
+  margin-top: 0;
+  padding: 24px 20px 20px;
+  border-radius: var(--tt-radius-xl);
+  background: var(--tt-surface);
+  border: 0.5px solid var(--tt-separator);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-community-card::before { content: none; }
+
+.rf-community-card__icon {
+  width: 48px;
+  height: 48px;
+  color: var(--tt-accent);
+  background: var(--tt-accent-soft);
+}
+
+.rf-community-card__label {
+  margin-top: 16px;
+  padding: 4px 9px;
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-community-card h2 {
+  margin: 10px 0 8px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-community-card p {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  line-height: 1.7;
+  letter-spacing: 0.015em;
+}
+
+.rf-community-card button {
+  min-height: 46px;
+  margin-top: 20px;
+  background: var(--tt-accent);
+  font-family: var(--font-display);
+  font-weight: 400;
+  box-shadow: var(--tt-shadow-active);
+}
+
+/* ---------- Records ---------- */
+
+.rf-records-app {
+  background: var(--tt-bg);
+}
+
+.rf-records {
+  padding-top: calc(env(safe-area-inset-top) + 26px);
+}
+
+.rf-travel-head h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-travel-head p {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--tt-text-primary);
+  letter-spacing: 0.02em;
+}
+
+.rf-travel-eyebrow {
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.rf-travel-round {
+  background: var(--tt-surface);
+  border-color: var(--tt-separator);
+  box-shadow: var(--tt-shadow-card);
+  color: var(--tt-text-primary);
+}
+
+.rf-journal-list {
+  gap: 13px;
+}
+
+.rf-journal-card {
+  border-radius: var(--tt-radius-xl);
+  background: var(--tt-surface);
+  border-color: var(--tt-separator);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-journal-card__photo {
+  height: 196px;
+}
+
+.rf-journal-card__body {
+  padding: 15px 15px 14px;
+}
+
+.rf-journal-card__meta {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.rf-journal-card h2 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-journal-card p {
+  color: var(--tt-text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.rf-journal-card__foot {
+  color: var(--tt-text-secondary);
+  font-size: 12.5px;
+}
+
+.rf-records-empty h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-records-empty p {
+  max-width: 28em;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.rf-records-empty button {
+  background: var(--tt-accent);
+  font-family: var(--font-display);
+  font-weight: 400;
+  box-shadow: var(--tt-shadow-active);
+}
+
+/* The record composer belongs to the modal layer: stable surface, not glass. */
+.rf-record-sheet {
+  background: var(--tt-bg);
+}
+
+.rf-record-sheet__head {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.rf-record-sheet__save {
+  color: var(--tt-accent);
+  font-weight: 400;
+}
+
+.rf-record-photo {
+  background: var(--tt-surface);
+  border-color: rgba(52, 120, 246, 0.25);
+}
+
+.rf-record-photo strong,
+.rf-record-sheet__moods button {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.rf-record-sheet__moods button.is-active {
+  background: var(--tt-accent);
+}
+
+.rf-record-sheet__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.rf-record-sheet__text {
+  font-size: 15px;
+}
+
+.rf-record-field > span,
+.rf-record-location > div > span {
+  color: var(--tt-text-secondary);
+  font-size: 13px;
+}
+
+.rf-record-sheet__privacy,
+.rf-record-sheet__trip,
+.rf-record-sheet__error {
+  color: var(--tt-text-secondary);
+  font-size: 12.5px;
+}
+
+/* Respect reduced motion for the new primary shell. */
+html[data-reduce-motion="true"] .rf-tabbar__item,
+html[data-reduce-motion="true"] .rf-explore__locate {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-tabbar__item,
+  .rf-explore__locate {
+    transition: none !important;
+  }
+}
+
+
+/* ---------- Home / Journey refinements ---------- */
+
+.rf-trip-card__meta {
+  color: var(--tt-text-secondary);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.rf-section__label {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.rf-section__more {
+  color: var(--tt-accent);
+  font-size: 13px;
+}
+
+.rf-empty .rf-empty__action {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+}

@@ -1,0 +1,604 @@
+.rf-journals {
+  /* These pages are also .rf-app; height:100% overwrote .rf-app's 100dvh and
+     collapsed to the content height, leaving the lower part of a short journal
+     list showing the black body behind it. Fill the viewport instead. */
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  padding: calc(env(safe-area-inset-top) + 20px) 18px
+    calc(116px + env(safe-area-inset-bottom));
+  background: var(--tt-bg);
+  color: var(--tt-text-primary);
+  animation: rf-journals-in 420ms var(--tt-ease-emphasized) both;
+}
+
+@keyframes rf-journals-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.rf-journals__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rf-journals__head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.rf-journals__head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+}
+
+.rf-journals__head p {
+  margin: 5px 0 0;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.015em;
+}
+
+.rf-journals__head-spacer {
+  width: 44px;
+  flex: none;
+}
+
+.rf-journals__empty {
+  margin: 22px 2px;
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.rf-journals__error {
+  margin: 12px 2px;
+  color: var(--tt-danger);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.rf-journals__zero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 42px auto;
+  max-width: 320px;
+  text-align: center;
+}
+
+.rf-journals__zero-mark {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background:
+    radial-gradient(90% 90% at 25% 10%, var(--tt-accent-soft), transparent 70%),
+    var(--tt-surface);
+  border: 1px solid var(--tt-separator);
+  color: var(--tt-accent);
+  box-shadow: var(--tt-shadow-card);
+}
+
+.rf-journals__zero h2 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.rf-journals__zero p {
+  margin: 0;
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.rf-journals__zero button {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 15px;
+  background: var(--tt-accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  box-shadow: var(--tt-shadow-active);
+}
+
+.rf-journals__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rf-journal-card {
+  position: relative;
+  border: 1px solid var(--tt-separator);
+  border-radius: 22px;
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-card);
+  overflow: hidden;
+  animation: rf-journal-card-in 460ms var(--tt-ease-emphasized) both;
+}
+
+@keyframes rf-journal-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+.rf-journal-card__open {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  padding: 10px;
+  color: var(--tt-text-primary);
+  text-align: left;
+}
+
+.rf-journal-card__cover {
+  width: 104px;
+  min-height: 128px;
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background:
+    radial-gradient(90% 90% at 15% 5%, var(--tt-accent-soft), transparent 70%),
+    var(--tt-surface-secondary);
+}
+
+.rf-journal-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rf-journal-card__cover-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--tt-accent);
+  letter-spacing: 0.1em;
+}
+
+.rf-journal-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding-right: 32px;
+}
+
+.rf-journal-card__body strong {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.rf-journal-card__body small,
+.rf-journal-card__body em {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.rf-journal-card__menu {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-primary);
+}
+
+.rf-journals__privacy {
+  margin: 24px 4px 0;
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rf-journals__menu-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.rf-journals__menu-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 18, 22, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.rf-journals__menu {
+  position: relative;
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px calc(16px + env(safe-area-inset-bottom));
+  border: 1px solid var(--tt-glass-border);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--tt-glass-regular-bg);
+  backdrop-filter: blur(30px) saturate(140%);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  animation: rf-journal-menu-in 340ms var(--tt-ease-emphasized) both;
+}
+
+@keyframes rf-journal-menu-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.rf-journals__menu button {
+  min-height: 50px;
+  border-radius: 15px;
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.rf-journals__menu button.is-danger {
+  color: var(--tt-danger);
+}
+
+.rf-journals__menu button:last-child {
+  background: var(--tt-surface-secondary);
+}
+
+/* Compose */
+.rf-journals__filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.rf-journals__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--tt-separator);
+  border-radius: 15px;
+  background: var(--tt-surface);
+  color: var(--tt-text-secondary);
+}
+
+.rf-journals__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  outline: none;
+}
+
+.rf-journals__filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.rf-journals__filter-row select,
+.rf-journals__filter-row input {
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--tt-separator);
+  border-radius: 12px;
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.rf-journals__pick-section {
+  margin-bottom: 22px;
+}
+
+.rf-journals__pick-section > h2 {
+  margin: 0 0 10px 2px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rf-journals__option-list,
+.rf-journals__moment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rf-journey-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--tt-separator);
+  border-radius: 18px;
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  text-align: left;
+  transition:
+    transform 240ms var(--tt-ease-standard),
+    border-color 240ms var(--tt-ease-standard),
+    background 240ms var(--tt-ease-standard);
+}
+
+.rf-journey-option.is-selected {
+  border-color: var(--tt-accent);
+  background: var(--tt-accent-soft);
+}
+
+.rf-journey-option:active {
+  transform: scale(0.987);
+}
+
+.rf-journey-option__check {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 2px;
+  border: 1.5px solid var(--tt-separator);
+  border-radius: 50%;
+  background: var(--tt-surface);
+  color: #fff;
+}
+
+.rf-journey-option.is-selected .rf-journey-option__check {
+  border-color: var(--tt-accent);
+  background: var(--tt-accent);
+}
+
+.rf-journey-option__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rf-journey-option__body strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+}
+
+.rf-journey-option__body small,
+.rf-journey-option__body em {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.rf-journals__more-records {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0 14px;
+  border: 1px dashed var(--tt-separator);
+  border-radius: 15px;
+  background: transparent;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.rf-journals__more-records > :last-child {
+  margin-left: auto;
+}
+
+.rf-journals__moment-options {
+  margin-top: 10px;
+}
+
+.rf-journal-moment-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 8px 11px 8px 8px;
+  border: 1px solid var(--tt-separator);
+  border-radius: 16px;
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  text-align: left;
+}
+
+.rf-journal-moment-option.is-selected {
+  border-color: var(--tt-accent);
+  background: var(--tt-accent-soft);
+}
+
+.rf-journal-moment-option > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rf-journal-moment-option__image,
+.rf-journal-moment-option__text-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--tt-surface-secondary);
+  color: var(--tt-accent);
+}
+
+.rf-journal-moment-option strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rf-journal-moment-option small {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12px;
+}
+
+.rf-journals__compose-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(calc(100% - 28px), 440px);
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 16px;
+  border: 1px solid var(--tt-glass-border);
+  border-radius: 20px;
+  background: var(--tt-glass-regular-bg);
+  box-shadow: 0 16px 42px rgba(20, 30, 50, 0.18);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+}
+
+.rf-journals__compose-bar span {
+  flex: 1;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.rf-journals__compose-bar button {
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 13px;
+  background: var(--tt-accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 14px;
+  transition: transform 200ms var(--tt-ease-standard);
+}
+
+.rf-journals__compose-bar button:active {
+  transform: scale(0.97);
+}
+
+.rf-journals__compose-bar button:disabled {
+  opacity: 0.5;
+}
+
+@media (min-width: 720px) {
+  .rf-journals {
+    max-width: 860px;
+    margin: 0 auto;
+    padding-top: 34px;
+  }
+
+  .rf-journals__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rf-journals__menu-layer {
+    align-items: center;
+  }
+
+  .rf-journals__menu {
+    border: 1px solid var(--tt-glass-border);
+    border-radius: 26px;
+    padding-bottom: 14px;
+    animation: none;
+  }
+
+  .rf-journals__compose-bar {
+    left: auto;
+    right: max(24px, calc((100vw - 860px) / 2 + 18px));
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-journals,
+  .rf-journal-card,
+  .rf-journals__menu {
+    animation: none;
+  }
+}
+
+.rf-journal-card.is-deleting {
+  pointer-events: none;
+  animation-delay: 0ms !important;
+  animation: rf-journal-card-delete 360ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes rf-journal-card-delete {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    filter: blur(2px);
+  }
+}

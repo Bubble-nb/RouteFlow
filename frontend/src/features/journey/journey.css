@@ -1,0 +1,681 @@
+/* RouteFlow 07 — foreground Journey recording. */
+
+.rf-explore__journey {
+  position: absolute;
+  right: 16px;
+  z-index: 22;
+  top: calc(env(safe-area-inset-top) + 201px);
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--tt-accent);
+}
+
+.rf-journey {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #dfe7ee;
+  color: var(--tt-text-primary);
+}
+
+.rf-journey-map,
+.rf-journey-map__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.rf-journey-map .rf-map-attribution {
+  bottom: 16px;
+  left: 16px;
+}
+
+.rf-journey-current {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #168bba;
+  box-shadow:
+    0 0 0 7px rgba(22, 139, 186, 0.18),
+    0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.rf-journey-current.is-active {
+  animation: rf-journey-pulse 1.8s ease-out infinite;
+}
+
+@keyframes rf-journey-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 7px rgba(22, 139, 186, 0.18),
+      0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 0 12px rgba(22, 139, 186, 0.08),
+      0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.rf-journey__top {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 12px);
+  left: 14px;
+  right: 14px;
+  z-index: 20;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  border-radius: 20px;
+}
+
+.rf-journey__top > div {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.rf-journey__top strong {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.rf-journey__top span {
+  color: var(--tt-text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-journey__top-spacer {
+  width: 40px;
+  flex: none;
+}
+
+.rf-journey__panel,
+.rf-journey__start {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 20;
+  padding: 16px;
+  border-radius: 24px;
+}
+
+.rf-journey__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rf-journey__stats > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rf-journey__stats strong {
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.rf-journey__stats span {
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+}
+
+.rf-journey__privacy {
+  margin: 0 0 12px;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.rf-journey__error {
+  margin: 0 0 10px;
+  color: var(--tt-danger);
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rf-journey__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.rf-journey__actions button,
+.rf-journey__back {
+  min-height: 46px;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 14px;
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.rf-journey__actions button.is-primary {
+  background: var(--tt-accent);
+  color: #fff;
+  box-shadow: var(--tt-shadow-active);
+}
+
+.rf-journey__actions button:disabled {
+  opacity: 0.55;
+}
+
+.rf-journey__back {
+  width: 100%;
+  color: var(--tt-accent);
+}
+
+.rf-journey__start h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.rf-journey__start > p {
+  margin: 8px 0 14px;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.rf-journey__start-button {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 15px;
+  background: var(--tt-accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 16px;
+  box-shadow: var(--tt-shadow-active);
+}
+
+.rf-journey__start-button:disabled {
+  opacity: 0.6;
+}
+
+.rf-journey__past {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--tt-separator);
+}
+
+.rf-journey__past h2 {
+  margin: 0 0 6px;
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.rf-journey__past button {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 0.5px solid var(--tt-separator);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  text-align: left;
+}
+
+.rf-journey__past button:last-child {
+  border-bottom: 0;
+}
+
+.rf-journey__past button span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rf-journey__past button em {
+  color: var(--tt-text-secondary);
+  font-size: 12px;
+  font-style: normal;
+}
+
+@media (min-width: 1024px) {
+  .rf-journey__start {
+    left: 50%;
+    right: auto;
+    bottom: 28px;
+    width: min(440px, calc(100% - 48px));
+    transform: translateX(-50%);
+  }
+
+  .rf-journey__panel {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: 440px;
+  }
+
+  .rf-journey__top {
+    left: 24px;
+    right: 24px;
+  }
+}
+
+.rf-journey__moment {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 0 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 16px;
+  background:
+    radial-gradient(90% 120% at 18% 0%, rgba(255, 255, 255, 0.64), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.08)),
+    rgba(255, 255, 255, 0.08);
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 8px 22px rgba(24, 35, 58, 0.08);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  backdrop-filter: blur(24px) saturate(190%);
+  transition:
+    transform 220ms var(--tt-ease-emphasized),
+    filter 220ms ease;
+}
+
+.rf-journey__moment:active {
+  transform: scale(0.972);
+  filter: brightness(0.98);
+}
+
+
+.rf-journey__detail-actions {
+  display: flex;
+  gap: 9px;
+}
+
+.rf-journey__detail-actions .rf-journey__back,
+.rf-journey__detail-actions .rf-journey__delete {
+  position: relative;
+  flex: 1 1 0;
+  width: 50%;
+  min-width: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 7px 18px rgba(24, 35, 58, 0.06);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(22px) saturate(190%);
+  transition:
+    transform 220ms var(--tt-ease-emphasized),
+    filter 220ms ease;
+}
+
+.rf-journey__detail-actions .rf-journey__back {
+  color: var(--tt-accent);
+  background:
+    radial-gradient(90% 120% at 18% 0%, rgba(255, 255, 255, 0.6), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.07)),
+    rgba(255, 255, 255, 0.08);
+}
+
+.rf-journey__detail-actions .rf-journey__delete {
+  color: var(--tt-danger);
+  border-color: rgba(255, 93, 84, 0.24);
+  background:
+    radial-gradient(90% 120% at 18% 0%, rgba(255, 255, 255, 0.55), transparent 58%),
+    linear-gradient(180deg, rgba(255, 100, 90, 0.14), rgba(255, 80, 70, 0.045));
+}
+
+.rf-journey__detail-actions .rf-journey__back:active,
+.rf-journey__detail-actions .rf-journey__delete:active {
+  transform: scale(0.968);
+  filter: brightness(0.98);
+}
+
+.rf-journey__stationary {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border-radius: 22px;
+  background: var(--tt-surface);
+  box-shadow: var(--tt-shadow-floating);
+  font-family: var(--font-display);
+}
+
+.rf-journey__stationary > div {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rf-journey__stationary strong {
+  color: var(--tt-text-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.rf-journey__stationary span {
+  color: var(--tt-text-secondary);
+  font-size: 12.5px;
+}
+
+.rf-journey__stationary button {
+  min-height: 38px;
+  padding: 0 10px;
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.rf-journey__stationary button.is-primary {
+  border-radius: 12px;
+  background: var(--tt-accent);
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .rf-journey__stationary {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: 440px;
+  }
+}
+
+.rf-journey__folder {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  margin: 12px 0 4px;
+  padding: 0 13px;
+  border: 1px solid var(--tt-separator);
+  border-radius: 14px;
+  background: var(--tt-surface);
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  text-align: left;
+}
+
+.rf-journey__folder > span {
+  color: var(--tt-text-secondary);
+}
+
+.rf-journey__folder > strong {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.rf-journey__info-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.rf-journey__info {
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0 5px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--tt-glass-border);
+  border-radius: 50%;
+  background:
+    radial-gradient(90% 90% at 25% 0%, rgba(255, 255, 255, 0.8), transparent 70%),
+    var(--tt-accent-soft);
+  color: var(--tt-accent);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 3px 10px rgba(24, 40, 62, 0.12);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  transition: transform 180ms var(--tt-ease-standard);
+}
+
+.rf-journey__info[aria-expanded="true"] {
+  transform: rotate(90deg);
+}
+
+.rf-journey__info-note {
+  position: absolute;
+  z-index: 6;
+  bottom: calc(100% + 10px);
+  left: calc(100% - 12px);
+  top: auto;
+  right: auto;
+  width: min(230px, calc(100vw - 160px));
+  padding: 13px 14px;
+  transform-origin: bottom left;
+  border: 1px solid var(--tt-glass-border);
+  border-radius: 17px;
+  background:
+    radial-gradient(100% 90% at 18% 0%, rgba(255, 255, 255, 0.9), transparent 68%),
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.93) 0%,
+      rgba(248, 250, 253, 0.87) 100%
+    );
+  color: var(--tt-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: 0.025em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 16px 38px rgba(20, 32, 50, 0.18);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+  animation: rf-journey-info-open 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-theme="dark"] .rf-journey__info-note {
+  background:
+    radial-gradient(100% 90% at 18% 0%, rgba(255, 255, 255, 0.16), transparent 68%),
+    linear-gradient(
+      160deg,
+      rgba(31, 33, 39, 0.94) 0%,
+      rgba(23, 25, 30, 0.9) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 16px 38px rgba(0, 0, 0, 0.36);
+}
+
+@keyframes rf-journey-info-open {
+  0% {
+    opacity: 0;
+    transform: translate(8px, 6px) rotate(-90deg) scale(0.72);
+    filter: blur(3px);
+  }
+  72% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+.rf-journey__info-note.is-closing {
+  animation: rf-journey-info-close 300ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes rf-journey-info-close {
+  0% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, 6px) rotate(-90deg) scale(0.72);
+    filter: blur(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-journey__info-note,
+  .rf-journey__info-note.is-closing {
+    animation: none;
+  }
+}
+
+/* Golden sword markers left on the real track by “记录此刻”. */
+.rf-journey-sword {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 38px;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  filter:
+    drop-shadow(0 3px 5px rgba(91, 60, 8, 0.38))
+    drop-shadow(0 0 7px rgba(244, 201, 93, 0.28));
+  animation: rf-sword-in 480ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.rf-journey-sword::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 22px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 213, 112, 0.42), transparent 70%);
+  transform: translateX(-50%);
+}
+
+.rf-journey-sword svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rf-journey-sword__blade {
+  fill: #f5cf69;
+  stroke: #b88424;
+  stroke-width: 0.9;
+}
+
+.rf-journey-sword__ridge {
+  fill: none;
+  stroke: rgba(255, 247, 209, 0.86);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+
+.rf-journey-sword__guard {
+  fill: #dba93b;
+  stroke: #a36f1d;
+  stroke-width: 0.6;
+}
+
+.rf-journey-sword__grip {
+  fill: #a97225;
+  stroke: #7c5018;
+  stroke-width: 0.6;
+}
+
+.rf-journey-sword__pommel {
+  fill: #f5cf69;
+  stroke: #a36f1d;
+  stroke-width: 0.6;
+}
+
+@keyframes rf-sword-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.5);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html[data-reduce-motion="true"] .rf-journey-sword {
+  animation: none;
+}

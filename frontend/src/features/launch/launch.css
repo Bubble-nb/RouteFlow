@@ -1,0 +1,137 @@
+:root {
+  --rf-launch-bg: #fff;
+  --rf-launch-ink: #111113;
+  --rf-launch-soft: #62626a;
+  --rf-launch-field: #f5f5f7;
+  --rf-launch-border: #dedee3;
+  --rf-launch-focus: #1768c3;
+  --rf-launch-error: #a12c2c;
+  --rf-launch-ease: cubic-bezier(.22, .72, .32, 1);
+}
+
+:root[data-theme="dark"] {
+  --rf-launch-bg: #0b0b0c;
+  --rf-launch-ink: #f7f7f8;
+  --rf-launch-soft: #a7a7af;
+  --rf-launch-field: #1b1b1e;
+  --rf-launch-border: #39393e;
+  --rf-launch-focus: #79b9ff;
+  --rf-launch-error: #ff9b98;
+}
+
+.rf-launch-splash, .rf-launch-blank {
+  background: var(--rf-launch-bg);
+  color: var(--rf-launch-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.rf-launch-blank { position: fixed; inset: 0; }
+
+/* The app shell can be mounted behind the splash. Keep its tabs invisible
+   until the handoff is complete so they never peek through the loading page. */
+html[data-launching="true"] .rf-tabbar,
+html[data-launching="true"] .rf-tabbar__record-float {
+  visibility: hidden;
+}
+
+/* The splash ends a beat before the tab chrome. Let the page's first frame
+   land, then fade the chrome in instead of replacing the splash with a pop. */
+html:not([data-launching="true"]) .rf-tabbar,
+html:not([data-launching="true"]) .rf-tabbar__record-float {
+  animation: rf-launch-tabs-in 340ms var(--rf-launch-ease) both;
+}
+
+@keyframes rf-launch-tabs-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.rf-wordmark { display: block; width: 100%; height: auto; overflow: visible; }
+.rf-wordmark path { stroke-width: 4.2; }
+
+.rf-launch-home { animation: rf-launch-enter 240ms var(--rf-launch-ease) both; }
+.rf-launch-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  --rf-launch-duration: 1680ms;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+.rf-launch-splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--rf-launch-bg);
+  animation: rf-launch-backdrop var(--rf-launch-duration) ease-in-out both;
+}
+.rf-launch-splash .rf-wordmark {
+  width: min(380px, 73vw);
+  /* Let the first React commit and font work settle before the pen starts. */
+  --rf-launch-write-lead: 220ms;
+  animation: rf-launch-ink var(--rf-launch-duration) linear both;
+}
+.rf-launch-splash[data-to-login="true"] {
+  --rf-login-handoff-duration: 1840ms;
+}
+.rf-launch-splash[data-to-login="true"]::before {
+  animation: rf-launch-login-backdrop var(--rf-login-handoff-duration)
+    ease-in-out var(--rf-launch-handoff-delay) both;
+}
+.rf-launch-splash[data-to-login="true"] .rf-wordmark {
+  animation: rf-launch-land var(--rf-login-handoff-duration)
+    cubic-bezier(.35, .04, .24, 1) var(--rf-launch-handoff-delay) both;
+}
+.rf-wordmark--write path {
+  opacity: 0;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation-name: rf-launch-write;
+  /* Constant pen speed plus overlapping stroke timing removes the little
+     pauses that made the handwritten mark feel stuttery on phones. */
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: stroke-dashoffset;
+}
+@keyframes rf-launch-write {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  4% { opacity: 1; }
+  100% { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes rf-launch-ink {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes rf-launch-land {
+  0%, 66% { transform: translate(0, 0) scale(1); }
+  95%, 100% {
+    transform: translate(var(--rf-launch-land-x), var(--rf-launch-land-y))
+      scale(var(--rf-launch-land-scale));
+  }
+}
+@keyframes rf-launch-login-backdrop {
+  0%, 62% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes rf-launch-backdrop {
+  0%, 83% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes rf-launch-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rf-launch-splash { display: none; }
+  .rf-launch-home { animation: none; }
+  html:not([data-launching="true"]) .rf-tabbar,
+  html:not([data-launching="true"]) .rf-tabbar__record-float {
+    animation: none;
+  }
+}
+:root[data-reduce-motion="true"] .rf-launch-home { animation: none; }
+:root[data-reduce-motion="true"] .rf-tabbar,
+:root[data-reduce-motion="true"] .rf-tabbar__record-float {
+  animation: none;
+}

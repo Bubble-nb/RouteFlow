@@ -1,0 +1,1420 @@
+/* ============================================================
+   RouteFlow — Ultra Clear Liquid Glass layer
+   Loaded last. This is the final material pass over the Apple
+   design system: very low fill, 2–4px optical blur, fine edge
+   reflection and light floating shadows. Content surfaces stay
+   solid; only functional layers become glass.
+   ============================================================ */
+
+:root {
+  /* Material tokens consumed by older components. */
+  --tt-glass-regular-bg: rgba(255, 255, 255, 0.09);
+  --tt-glass-clear-bg: rgba(255, 255, 255, 0.045);
+  --tt-glass-border: rgba(255, 255, 255, 0.46);
+  --tt-glass-highlight: rgba(255, 255, 255, 0.7);
+  --tt-glass-shadow: 0 6px 20px rgba(25, 49, 68, 0.07);
+  --tt-glass-blur: 4px;
+
+  /* Ultra Clear — navigation, locate and small floating controls. */
+  --ug-clear-a: rgba(255, 255, 255, 0.075);
+  --ug-clear-b: rgba(255, 255, 255, 0.018);
+  --ug-clear-c: rgba(255, 255, 255, 0.055);
+  --ug-clear-border: rgba(255, 255, 255, 0.42);
+  --ug-clear-border-strong: rgba(255, 255, 255, 0.57);
+  --ug-clear-top: rgba(255, 255, 255, 0.68);
+  --ug-clear-bottom: rgba(28, 54, 75, 0.055);
+  --ug-clear-shadow: 0 5px 16px rgba(25, 49, 68, 0.065);
+  --ug-clear-blur: blur(2px) saturate(1.18);
+
+  /* Light Glass — search and information panels. */
+  --ug-light-a: rgba(255, 255, 255, 0.14);
+  --ug-light-b: rgba(255, 255, 255, 0.04);
+  --ug-light-border: rgba(255, 255, 255, 0.48);
+  --ug-light-shadow: 0 8px 24px rgba(25, 49, 68, 0.075);
+  --ug-light-blur: blur(4px) saturate(1.2);
+
+  /* Interactive Glass — floating buttons that respond to touch. */
+  --ug-interactive-a: rgba(255, 255, 255, 0.15);
+  --ug-interactive-b: rgba(255, 255, 255, 0.045);
+  --ug-interactive-border: rgba(255, 255, 255, 0.54);
+  --ug-interactive-blur: blur(3px) saturate(1.2);
+
+  --ug-edge-a: rgba(255, 255, 255, 0.23);
+  --ug-edge-b: rgba(255, 255, 255, 0.075);
+  --ug-hairline: rgba(255, 255, 255, 0.85);
+  --ug-focus-ring: 0 0 0 3px rgba(52, 120, 246, 0.14);
+  --ug-text-shadow: 0 1px 10px rgba(255, 255, 255, 0.64);
+}
+
+html[data-theme="dark"] {
+  --tt-glass-regular-bg: rgba(255, 255, 255, 0.055);
+  --tt-glass-clear-bg: rgba(255, 255, 255, 0.025);
+  --tt-glass-border: rgba(255, 255, 255, 0.22);
+  --tt-glass-highlight: rgba(255, 255, 255, 0.3);
+  --tt-glass-shadow: 0 7px 22px rgba(0, 0, 0, 0.26);
+
+  --ug-clear-a: rgba(255, 255, 255, 0.055);
+  --ug-clear-b: rgba(255, 255, 255, 0.012);
+  --ug-clear-c: rgba(255, 255, 255, 0.035);
+  --ug-clear-border: rgba(255, 255, 255, 0.25);
+  --ug-clear-border-strong: rgba(255, 255, 255, 0.3);
+  --ug-clear-top: rgba(255, 255, 255, 0.3);
+  --ug-clear-bottom: rgba(0, 0, 0, 0.18);
+  --ug-clear-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+
+  --ug-light-a: rgba(255, 255, 255, 0.085);
+  --ug-light-b: rgba(255, 255, 255, 0.022);
+  --ug-light-border: rgba(255, 255, 255, 0.22);
+  --ug-light-shadow: 0 9px 26px rgba(0, 0, 0, 0.3);
+
+  --ug-interactive-a: rgba(255, 255, 255, 0.1);
+  --ug-interactive-b: rgba(255, 255, 255, 0.025);
+  --ug-interactive-border: rgba(255, 255, 255, 0.26);
+
+  --ug-edge-a: rgba(255, 255, 255, 0.13);
+  --ug-edge-b: rgba(255, 255, 255, 0.045);
+  --ug-hairline: rgba(255, 255, 255, 0.38);
+  --ug-focus-ring: 0 0 0 3px rgba(91, 156, 255, 0.2);
+  --ug-text-shadow: 0 1px 10px rgba(0, 0, 0, 0.46);
+}
+
+/* ---------- Reusable materials ---------- */
+
+.liquid-glass-clear,
+.liquid-glass-light {
+  isolation: isolate;
+}
+
+.liquid-glass-clear {
+  background: linear-gradient(
+    125deg,
+    var(--ug-clear-a),
+    var(--ug-clear-b) 48%,
+    var(--ug-clear-c)
+  );
+  border: 1px solid var(--ug-clear-border);
+  -webkit-backdrop-filter: var(--ug-clear-blur);
+  backdrop-filter: var(--ug-clear-blur);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+}
+
+.liquid-glass-light {
+  background: linear-gradient(135deg, var(--ug-light-a), var(--ug-light-b));
+  border: 1px solid var(--ug-light-border);
+  -webkit-backdrop-filter: var(--ug-light-blur);
+  backdrop-filter: var(--ug-light-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(28, 54, 75, 0.035),
+    var(--ug-light-shadow);
+}
+
+.liquid-glass-interactive {
+  isolation: isolate;
+  background: linear-gradient(
+    135deg,
+    var(--ug-interactive-a),
+    var(--ug-interactive-b)
+  );
+  border: 1px solid var(--ug-interactive-border);
+  -webkit-backdrop-filter: var(--ug-interactive-blur);
+  backdrop-filter: var(--ug-interactive-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(28, 54, 75, 0.04),
+    var(--ug-clear-shadow);
+  transition:
+    transform 200ms var(--tt-ease-standard),
+    background-color 200ms var(--tt-ease-standard),
+    box-shadow 200ms var(--tt-ease-standard);
+}
+
+.liquid-glass-interactive:hover {
+  border-color: var(--ug-clear-border-strong);
+}
+
+.liquid-glass-interactive:active {
+  transform: scale(0.965);
+}
+
+/* Fine edge reflection and a single top hairline. */
+.liquid-glass-clear::before,
+.liquid-glass-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    var(--ug-edge-a),
+    transparent 24%,
+    transparent 73%,
+    var(--ug-edge-b)
+  );
+}
+
+.liquid-glass-clear::after,
+.liquid-glass-light::after {
+  content: "";
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ug-hairline),
+    transparent
+  );
+}
+
+/* Keep the real content above the optical layers without repositioning
+   absolutely-placed controls. The targeted surfaces are known flex/grid
+   containers with in-flow children. */
+.rf-tabbar > *:not(.rf-liquid):not(.rf-tabbar__pill):not(.rf-tabbar__tap-lens),
+.rf-explore__search > *:not(.rf-liquid),
+.rf-explore__panel > *:not(.rf-liquid),
+.rf-explore__locate > *:not(.rf-liquid),
+.rf-desktop-rail > *:not(.rf-liquid) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Bottom navigation ---------- */
+
+.rf-tabbar {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.018) 50%,
+    rgba(255, 255, 255, 0.055)
+  );
+  border: 1px solid var(--ug-clear-border-strong);
+  -webkit-backdrop-filter: var(--ug-clear-blur);
+  backdrop-filter: var(--ug-clear-blur);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+  transition:
+    background-color 220ms var(--tt-ease-standard),
+    box-shadow 220ms var(--tt-ease-standard);
+}
+
+html[data-theme="dark"] .rf-tabbar {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.012) 50%,
+    rgba(255, 255, 255, 0.04)
+  );
+  border-color: var(--ug-clear-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+}
+
+.rf-tabbar__item {
+  font-size: 11px;
+  letter-spacing: 0;
+  transition:
+    color 180ms var(--tt-ease-standard),
+    opacity 180ms var(--tt-ease-standard);
+}
+
+.rf-tabbar__item .rf-tabbar__icon {
+  transition:
+    color 180ms var(--tt-ease-standard),
+    transform 180ms var(--tt-ease-standard),
+    box-shadow 180ms var(--tt-ease-standard);
+}
+
+/* The centre action is a light glass disc, not a solid blue ball. */
+.rf-tabbar__item.is-record .rf-tabbar__icon {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--ug-clear-border-strong);
+  border-radius: 50%;
+  color: var(--tt-accent);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.045)
+  );
+  -webkit-backdrop-filter: var(--ug-clear-blur);
+  backdrop-filter: var(--ug-clear-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(28, 54, 75, 0.045),
+    0 4px 12px rgba(25, 49, 68, 0.09);
+}
+
+.rf-tabbar__item.is-record.is-active .rf-tabbar__icon {
+  color: var(--tt-accent);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.27),
+    rgba(255, 255, 255, 0.06)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(28, 54, 75, 0.04),
+    0 0 0 1px rgba(52, 120, 246, 0.13),
+    0 4px 14px rgba(25, 49, 68, 0.11);
+}
+
+html[data-theme="dark"] .rf-tabbar__item.is-record .rf-tabbar__icon {
+  border-color: var(--ug-clear-border);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.025)
+  );
+  color: #8fb8ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="dark"] .rf-tabbar__item.is-record.is-active .rf-tabbar__icon {
+  color: #9dc4ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(143, 184, 255, 0.18),
+    0 4px 14px rgba(0, 0, 0, 0.24);
+}
+
+/* ---------- Explore map ---------- */
+
+/* Reduce the old white wash over the map; the glass layers carry legibility. */
+.rf-explore__shade {
+  background:
+    linear-gradient(180deg, rgba(245, 246, 248, 0.3), transparent 18%),
+    linear-gradient(0deg, rgba(245, 246, 248, 0.36), transparent 26%);
+}
+
+html[data-theme="dark"] .rf-explore__shade {
+  background:
+    linear-gradient(180deg, rgba(16, 17, 20, 0.3), transparent 18%),
+    linear-gradient(0deg, rgba(16, 17, 20, 0.38), transparent 28%);
+}
+
+.rf-explore__search {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.045)
+  );
+  border: 1px solid var(--ug-light-border);
+  -webkit-backdrop-filter: var(--ug-light-blur);
+  backdrop-filter: var(--ug-light-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    inset 0 -1px 0 rgba(28, 54, 75, 0.035),
+    0 6px 18px rgba(25, 49, 68, 0.07);
+  transition:
+    border-color 200ms var(--tt-ease-standard),
+    box-shadow 200ms var(--tt-ease-standard);
+}
+
+html[data-theme="dark"] .rf-explore__search {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.095),
+    rgba(255, 255, 255, 0.022)
+  );
+  border-color: var(--ug-light-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+.rf-explore__search:focus-within {
+  border-color: rgba(52, 120, 246, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.64),
+    var(--ug-focus-ring),
+    0 6px 18px rgba(25, 49, 68, 0.08);
+}
+
+.rf-explore__locate {
+  position: absolute;
+  isolation: isolate;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.025) 48%,
+    rgba(255, 255, 255, 0.07)
+  );
+  border: 1px solid var(--ug-clear-border);
+  -webkit-backdrop-filter: var(--ug-clear-blur);
+  backdrop-filter: var(--ug-clear-blur);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+  color: var(--tt-accent);
+  transition:
+    transform 200ms var(--tt-ease-standard),
+    border-color 200ms var(--tt-ease-standard);
+}
+
+.rf-explore__locate:hover {
+  border-color: var(--ug-clear-border-strong);
+}
+
+.rf-explore__locate:active {
+  transform: scale(0.94);
+}
+
+html[data-theme="dark"] .rf-explore__locate {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.018)
+  );
+  border-color: var(--ug-clear-border);
+  color: #8fb8ff;
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+}
+
+.rf-explore__panel {
+  isolation: isolate;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.19),
+    rgba(255, 255, 255, 0.055)
+  );
+  border: 1px solid var(--ug-light-border);
+  -webkit-backdrop-filter: var(--ug-light-blur);
+  backdrop-filter: var(--ug-light-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(28, 54, 75, 0.035),
+    var(--ug-light-shadow);
+}
+
+html[data-theme="dark"] .rf-explore__panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.095),
+    rgba(255, 255, 255, 0.022)
+  );
+  border-color: var(--ug-light-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    var(--ug-light-shadow);
+}
+
+/* ---------- Trip map controls ---------- */
+
+.rf-top.rf-glass,
+.rf-day-switch.rf-glass {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.018) 48%,
+    rgba(255, 255, 255, 0.055)
+  );
+  border: 1px solid var(--ug-clear-border);
+  -webkit-backdrop-filter: var(--ug-clear-blur);
+  backdrop-filter: var(--ug-clear-blur);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+}
+
+html[data-theme="dark"] .rf-top.rf-glass,
+html[data-theme="dark"] .rf-day-switch.rf-glass {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.012) 48%,
+    rgba(255, 255, 255, 0.04)
+  );
+  border-color: var(--ug-clear-border);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+}
+
+.rf-day-switch__liquid {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.11)
+  );
+  border: 0.5px solid rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(2px) saturate(1.18);
+  backdrop-filter: blur(2px) saturate(1.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.64),
+    0 2px 8px rgba(25, 49, 68, 0.08);
+}
+
+html[data-theme="dark"] .rf-day-switch__liquid {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.04)
+  );
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Shared .rf-glass surfaces ---------- */
+
+.rf-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.035)
+  );
+  border: 1px solid var(--ug-light-border);
+  -webkit-backdrop-filter: var(--ug-light-blur);
+  backdrop-filter: var(--ug-light-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(28, 54, 75, 0.03),
+    var(--ug-light-shadow);
+}
+
+html[data-theme="dark"] .rf-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.085),
+    rgba(255, 255, 255, 0.022)
+  );
+  border-color: var(--ug-light-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    var(--ug-light-shadow);
+}
+
+.rf-glass::before {
+  opacity: 0.28;
+  background:
+    radial-gradient(
+      220px 150px at var(--glass-x, 30%) var(--glass-y, 0%),
+      rgba(255, 255, 255, 0.28),
+      transparent 64%
+    ),
+    linear-gradient(
+      116deg,
+      transparent 14%,
+      rgba(255, 255, 255, 0.16) 32%,
+      transparent 54%
+    );
+}
+
+.rf-glass::after {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.46),
+    rgba(255, 255, 255, 0.04) 34%,
+    rgba(255, 255, 255, 0.015) 70%,
+    rgba(255, 255, 255, 0.22)
+  );
+}
+
+html[data-theme="dark"] .rf-glass::after {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.03) 34%,
+    rgba(255, 255, 255, 0.01) 70%,
+    rgba(255, 255, 255, 0.1)
+  );
+}
+
+/* Floating action and icon buttons share the interactive material. */
+.rf-home-app .rf-fab.liquid-glass-interactive {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.17),
+    rgba(255, 255, 255, 0.045)
+  );
+  border: 1px solid var(--ug-interactive-border);
+  -webkit-backdrop-filter: var(--ug-interactive-blur);
+  backdrop-filter: var(--ug-interactive-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    inset 0 -1px 0 rgba(28, 54, 75, 0.035),
+    var(--ug-clear-shadow);
+  color: var(--tt-accent);
+}
+
+html[data-theme="dark"] .rf-home-app .rf-fab.liquid-glass-interactive {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.025)
+  );
+  border-color: var(--ug-interactive-border);
+  color: #8fb8ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    var(--ug-clear-shadow);
+}
+
+.rf-icon-btn.rf-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.04)
+  );
+  border: 1px solid var(--ug-interactive-border);
+  -webkit-backdrop-filter: var(--ug-interactive-blur);
+  backdrop-filter: var(--ug-interactive-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 5px 16px rgba(25, 49, 68, 0.07);
+}
+
+html[data-theme="dark"] .rf-icon-btn.rf-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.025)
+  );
+  border-color: var(--ug-interactive-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 5px 16px rgba(0, 0, 0, 0.24);
+}
+
+.rf-edit__days.rf-glass {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+  border: 1px solid var(--ug-clear-border);
+  -webkit-backdrop-filter: var(--ug-clear-blur);
+  backdrop-filter: var(--ug-clear-blur);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    var(--ug-clear-shadow);
+}
+
+html[data-theme="dark"] .rf-edit__days.rf-glass {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.015)
+  );
+  border-color: var(--ug-clear-border);
+}
+
+.rf-edit__days .rf-day-switch__liquid {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.1)
+  );
+  border-color: rgba(255, 255, 255, 0.48);
+  -webkit-backdrop-filter: blur(2px) saturate(1.18);
+  backdrop-filter: blur(2px) saturate(1.18);
+}
+
+html[data-theme="dark"] .rf-edit__days .rf-day-switch__liquid {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.035)
+  );
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Desktop sidebar ---------- */
+
+.rf-desktop-rail {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02) 48%,
+    rgba(255, 255, 255, 0.055)
+  );
+  border: 1px solid var(--ug-clear-border);
+  -webkit-backdrop-filter: var(--ug-clear-blur);
+  backdrop-filter: var(--ug-clear-blur);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+}
+
+html[data-theme="dark"] .rf-desktop-rail {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.015) 48%,
+    rgba(255, 255, 255, 0.04)
+  );
+  border-color: var(--ug-clear-border);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+}
+
+.rf-desktop-rail button.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--tt-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.rf-desktop-rail button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] .rf-desktop-rail button.is-active {
+  background: rgba(255, 255, 255, 0.075);
+  color: #8fb8ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+html[data-theme="dark"] .rf-desktop-rail button:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Fallback and motion ---------- */
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .rf-tabbar,
+  .rf-explore__search,
+  .rf-explore__panel,
+  .rf-explore__locate,
+  .rf-top.rf-glass,
+  .rf-day-switch.rf-glass,
+  .rf-desktop-rail,
+  .rf-icon-btn.rf-glass,
+  .rf-glass {
+    background: rgba(250, 251, 253, 0.9);
+  }
+
+  html[data-theme="dark"] .rf-tabbar,
+  html[data-theme="dark"] .rf-explore__search,
+  html[data-theme="dark"] .rf-explore__panel,
+  html[data-theme="dark"] .rf-explore__locate,
+  html[data-theme="dark"] .rf-top.rf-glass,
+  html[data-theme="dark"] .rf-day-switch.rf-glass,
+  html[data-theme="dark"] .rf-desktop-rail,
+  html[data-theme="dark"] .rf-icon-btn.rf-glass,
+  html[data-theme="dark"] .rf-glass {
+    background: rgba(24, 26, 31, 0.92);
+  }
+}
+
+html[data-reduce-motion="true"] .liquid-glass-interactive,
+html[data-reduce-motion="true"] .rf-tabbar,
+html[data-reduce-motion="true"] .rf-explore__search,
+html[data-reduce-motion="true"] .rf-explore__locate {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-interactive,
+  .rf-tabbar,
+  .rf-explore__search,
+  .rf-explore__locate {
+    transition: none !important;
+  }
+
+  .liquid-glass-interactive:active,
+  .rf-explore__locate:active {
+    transform: none;
+  }
+}
+
+/* ---------- Map attribution ---------- */
+
+/* The vendor logo uses a black display face and its own tight tracking. The
+   user asked for a quieter RouteFlow attribution instead. Keep the legal
+   text, remove the vendor mark, and set it in the same system sans as the UI. */
+.amap-logo,
+.amap-copyright {
+  display: none !important;
+}
+
+.rf-map-attribution {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 6;
+  margin: 0;
+  color: rgba(60, 60, 67, 0.52);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .rf-map-attribution {
+  color: rgba(245, 246, 248, 0.54);
+}
+
+.rf-explore__attribution {
+  left: 18px;
+  bottom: calc(env(safe-area-inset-bottom) + 75px);
+  z-index: 22;
+}
+
+@media (min-width: 1024px) {
+  .rf-explore__attribution {
+    left: auto;
+    right: 20px;
+    bottom: 16px;
+    font-size: 11px;
+  }
+}
+
+/* ---------- Secondary map tab (/map) ---------- */
+
+/* This route is outside the five-tab shell. Give it the same transparent
+   toolbar language without changing its navigation or controls. */
+.rf-map-tab__bar {
+  min-height: 50px;
+  border: 1px solid var(--ug-clear-border);
+  border-radius: 18px;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.018) 48%,
+    rgba(255, 255, 255, 0.055)
+  );
+  -webkit-backdrop-filter: var(--ug-clear-blur);
+  backdrop-filter: var(--ug-clear-blur);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+}
+
+html[data-theme="dark"] .rf-map-tab__bar {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.012) 48%,
+    rgba(255, 255, 255, 0.04)
+  );
+  border-color: var(--ug-clear-border);
+  box-shadow:
+    inset 0 1px 0 var(--ug-clear-top),
+    inset 0 -1px 0 var(--ug-clear-bottom),
+    var(--ug-clear-shadow);
+}
+
+.rf-map-tab__title strong {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.rf-map-tab__title span {
+  color: var(--tt-text-secondary);
+  letter-spacing: 0;
+}
+
+.rf-map-tab__select {
+  border-color: var(--tt-separator);
+  border-radius: 10px;
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-primary);
+  letter-spacing: 0;
+}
+
+.rf-map-tab__days {
+  padding: 4px;
+  border: 1px solid var(--ug-light-border);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.035)
+  );
+  -webkit-backdrop-filter: var(--ug-clear-blur);
+  backdrop-filter: var(--ug-clear-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    var(--ug-clear-shadow);
+}
+
+html[data-theme="dark"] .rf-map-tab__days {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.02)
+  );
+  border-color: var(--ug-light-border);
+}
+
+.rf-map-tab__days button {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--tt-text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  transition:
+    background-color 180ms var(--tt-ease-standard),
+    color 180ms var(--tt-ease-standard);
+}
+
+.rf-map-tab__days button.is-active {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.29),
+    rgba(255, 255, 255, 0.1)
+  );
+  color: var(--tt-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 2px 8px rgba(25, 49, 68, 0.07);
+}
+
+html[data-theme="dark"] .rf-map-tab__days button.is-active {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.035)
+  );
+  color: #8fb8ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.rf-map-tab__panel {
+  border: 1px solid var(--ug-light-border);
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.19),
+    rgba(255, 255, 255, 0.055)
+  );
+  -webkit-backdrop-filter: var(--ug-light-blur);
+  backdrop-filter: var(--ug-light-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    var(--ug-light-shadow);
+}
+
+html[data-theme="dark"] .rf-map-tab__panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.022)
+  );
+  border-color: var(--ug-light-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    var(--ug-light-shadow);
+}
+
+.rf-map-tab__summary h2 {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.rf-map-tab__summary span {
+  color: var(--tt-text-secondary);
+  letter-spacing: 0;
+}
+
+.rf-map-tab__actions button {
+  min-height: 46px;
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.rf-map-tab__actions button:first-child {
+  background: var(--tt-accent);
+  color: #fff;
+  box-shadow: var(--tt-shadow-active);
+}
+
+.rf-map-tab__actions button:last-child {
+  background: var(--tt-surface-secondary);
+  color: var(--tt-text-primary);
+}
+
+@media (max-width: 1023px) {
+  .rf-map-tab__panel {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 1024px) {
+  .rf-app--map {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    background: var(--tt-bg);
+  }
+
+  .rf-map-tab__top {
+    left: 50%;
+    width: min(720px, calc(100% - 48px));
+    transform: translateX(-50%);
+  }
+
+  .rf-map-tab__panel {
+    left: auto;
+    right: 20px;
+    bottom: 20px;
+    width: 380px;
+  }
+
+  .rf-map-tab .rf-map-attribution {
+    left: 20px;
+    bottom: 18px;
+  }
+}
+
+/* Restore the earlier WenKai voice for the five navigation labels while
+   keeping the system UI face for icons, brand and compact metadata. */
+.rf-tabbar__item {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.rf-tabbar__item.is-active {
+  font-weight: 400;
+}
+
+.rf-settings__group-label {
+  color: var(--tt-text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Readability over dark map imagery: labels keep a dark ink on the light
+   ultra-clear material instead of fading into the blurred basemap. */
+.rf-tabbar__item {
+  color: #353b44;
+  letter-spacing: 0.035em;
+}
+
+.rf-tabbar__item.is-active {
+  color: var(--tt-accent);
+}
+
+html[data-theme="dark"] .rf-tabbar__item {
+  color: rgba(245, 246, 248, 0.82);
+}
+
+html[data-theme="dark"] .rf-tabbar__item.is-active {
+  color: #9dc4ff;
+}
+
+/* Adaptive navigation contrast: the light material must actually read as a
+   light surface over a dark basemap, and vice versa. Otherwise dark labels sit
+   on semi-transparent dark imagery and disappear. */
+.rf-tabbar {
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(248, 249, 251, 0.86) 52%,
+      rgba(255, 255, 255, 0.9) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(38, 52, 70, 0.05),
+    0 14px 38px rgba(18, 27, 42, 0.18),
+    0 2px 8px rgba(18, 27, 42, 0.07);
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+  backdrop-filter: blur(30px) saturate(175%);
+}
+
+.rf-tabbar__item {
+  color: #343a43;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.rf-tabbar__item.is-active {
+  color: #1469d8;
+  text-shadow: none;
+}
+
+html[data-theme="dark"] .rf-tabbar {
+  background:
+    linear-gradient(
+      150deg,
+      rgba(31, 33, 39, 0.94) 0%,
+      rgba(20, 22, 27, 0.9) 52%,
+      rgba(30, 32, 38, 0.94) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 16px 42px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .rf-tabbar__item {
+  color: rgba(248, 249, 251, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="dark"] .rf-tabbar__item.is-active {
+  color: #8fb8ff;
+  text-shadow: none;
+}
+
+/* Keep the navigation genuinely liquid: low fill + blur, while a soft
+   luminance halo keeps the ink legible over either light or dark map areas. */
+.rf-tabbar {
+  background:
+    radial-gradient(120% 130% at 18% 0%, rgba(255, 255, 255, 0.42), transparent 62%),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0.09) 52%,
+      rgba(255, 255, 255, 0.2) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 38px rgba(18, 27, 42, 0.16),
+    0 2px 8px rgba(18, 27, 42, 0.06);
+  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(1.05);
+  backdrop-filter: blur(28px) saturate(185%) brightness(1.05);
+}
+
+.rf-tabbar__item {
+  color: #30363e;
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 1),
+    0 0 5px rgba(255, 255, 255, 0.92),
+    0 0 12px rgba(255, 255, 255, 0.6),
+    0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+.rf-tabbar__item > .rf-tabbar__icon > svg {
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+.rf-tabbar__item.is-active {
+  color: #0f63cf;
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 1),
+    0 0 6px rgba(255, 255, 255, 0.9),
+    0 1px 1px rgba(255, 255, 255, 0.75);
+}
+
+html[data-theme="dark"] .rf-tabbar {
+  background:
+    radial-gradient(120% 130% at 18% 0%, rgba(255, 255, 255, 0.12), transparent 62%),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 52%,
+      rgba(255, 255, 255, 0.06) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 16px 42px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="dark"] .rf-tabbar__item {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 1px 4px rgba(0, 0, 0, 0.72),
+    0 0 10px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .rf-tabbar__item > .rf-tabbar__icon > svg {
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9))
+    drop-shadow(0 0 5px rgba(0, 0, 0, 0.4));
+}
+
+html[data-theme="dark"] .rf-tabbar__item.is-active {
+  color: #9cc4ff;
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.9),
+    0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Centre record control: a larger glass disc that floats slightly above the
+   bar, while the label keeps the same baseline as the other four tabs. */
+.rf-tabbar__item.is-record .rf-tabbar__icon {
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
+  margin-bottom: -2px;
+  z-index: 4;
+}
+
+.rf-tabbar__item.is-record > .rf-tabbar__label {
+  position: relative;
+  z-index: 4;
+}
+
+/* The visual capsule is a lower pseudo-element so the larger record disc can
+   overflow above it without being clipped by backdrop-filter/rounded paint. */
+.rf-tabbar {
+  height: 90px;
+  padding: 22px 6px 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+.rf-tabbar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 68px;
+  border-radius: 27px;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background:
+    radial-gradient(120% 130% at 18% 0%, rgba(255, 255, 255, 0.42), transparent 62%),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0.09) 52%,
+      rgba(255, 255, 255, 0.2) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 38px rgba(18, 27, 42, 0.16),
+    0 2px 8px rgba(18, 27, 42, 0.06);
+  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(1.05);
+  backdrop-filter: blur(28px) saturate(185%) brightness(1.05);
+  pointer-events: none;
+}
+
+.rf-tabbar__item {
+  pointer-events: auto;
+}
+
+html[data-theme="dark"] .rf-tabbar {
+  background: none;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .rf-tabbar::before {
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(120% 130% at 18% 0%, rgba(255, 255, 255, 0.12), transparent 62%),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 52%,
+      rgba(255, 255, 255, 0.06) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 16px 42px rgba(0, 0, 0, 0.34);
+}
+
+/* The centre record action is icon-only: no label means it never pushes the
+   larger glass disc outside the visual tab capsule. */
+.rf-tabbar__item.is-record .rf-tabbar__label {
+  display: none;
+}
+
+.rf-tabbar__item.is-record .rf-tabbar__icon {
+  margin-bottom: 0;
+}
+
+/* Keep every tab caption inside its own cell and inside the visual capsule. */
+.rf-tabbar__item {
+  padding-bottom: 4px;
+}
+
+.rf-tabbar__label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.rf-tabbar__item.is-record {
+  padding-bottom: 0;
+}
+
+.rf-tabbar__item.is-record .rf-tabbar__label {
+  display: none;
+}
+
+/* Labels previously sat on the capsule edge after the disc was enlarged.
+   Pin the five normal tabs to a compact top-aligned stack. */
+.rf-tabbar__item {
+  justify-content: flex-start;
+  padding-top: 4px;
+  padding-bottom: 0;
+}
+
+.rf-tabbar__item.is-record {
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.rf-tabbar__label {
+  flex: none;
+  margin-top: 0;
+}
+
+.rf-tabbar__label {
+  transform: translateY(-6px);
+}
+
+.rf-tabbar__item:not(.is-record) .rf-tabbar__icon {
+  transform: translateY(-6px);
+}
+
+/* Fixed outside the tab capsule, so the camera disc can never be clipped by
+   the glass bar's rounded/backdrop-filter paint. */
+.rf-tabbar__item.is-record {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rf-tabbar__record-float {
+  position: fixed;
+  left: 50%;
+  bottom: calc(42px + env(safe-area-inset-bottom));
+  z-index: 240;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  border: 1px solid var(--tt-glass-border);
+  border-radius: 50%;
+  background:
+    radial-gradient(90% 90% at 30% 0%, rgba(255, 255, 255, 0.9), transparent 70%),
+    rgba(255, 255, 255, 0.82);
+  color: var(--tt-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 22px rgba(24, 38, 60, 0.18);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+  transition: transform 220ms var(--tt-ease-standard);
+}
+
+.rf-tabbar__record-float:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.rf-tabbar__record-float.is-active {
+  color: #0f63cf;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(52, 120, 246, 0.16),
+    0 8px 24px rgba(24, 60, 110, 0.2);
+}
+
+html[data-theme="dark"] .rf-tabbar__record-float {
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(90% 90% at 30% 0%, rgba(255, 255, 255, 0.18), transparent 70%),
+    rgba(28, 30, 36, 0.88);
+  color: #8fb8ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+/* Deterministic icon/label stacking; no negative transforms. */
+.rf-tabbar__item:not(.is-record) {
+  justify-content: flex-start;
+  gap: 6px;
+  padding-top: 7px;
+  padding-bottom: 0;
+}
+
+.rf-tabbar__item:not(.is-record) .rf-tabbar__icon {
+  transform: none;
+}
+
+.rf-tabbar__label {
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .rf-tabbar__record-float {
+    display: none;
+  }
+}
+
+.rf-tabbar__item:not(.is-record) {
+  transform: translateY(-9px);
+}
+
+/* Phones pay a real GPU cost for many large backdrop blurs. Keep the glass
+   material but shorten the radius on the compact layout so scrolling and page
+   transitions stay close to desktop smoothness. */
+@media (max-width: 600px) {
+  .rf-glass,
+  .liquid-glass-clear,
+  .liquid-glass-light,
+  .rf-modal__backdrop,
+  .rf-record-modal__scrim,
+  .rf-auth__scrim {
+    -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+    backdrop-filter: blur(14px) saturate(160%) !important;
+  }
+
+  .rf-tabbar::before {
+    -webkit-backdrop-filter: blur(18px) saturate(175%) !important;
+    backdrop-filter: blur(18px) saturate(175%) !important;
+  }
+}
