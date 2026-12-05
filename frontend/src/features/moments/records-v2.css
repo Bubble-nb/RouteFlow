@@ -341,24 +341,31 @@ html[data-record-layout="true"] ::view-transition-new(rf-record-camera) {
   opacity: 1;
 }
 
-/* True two-column photo wall. Cards are direct grid items so the layout can
-   never collapse into a single flex column when one column is empty. */
+/* True two-column photo wall with independent card heights. CSS columns keep
+   the feed staggered like Xiaohongshu instead of aligning cards into grid rows;
+   break-inside prevents a photo/text card from being split between columns. */
 .rf-record-feed.is-double {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 10px;
-}
-
-.rf-record-feed.is-double .rf-record-card {
-  align-self: start;
+  display: block;
+  columns: 2;
+  column-gap: 10px;
+  column-fill: balance;
 }
 
 .rf-record-feed.is-double .rf-record-card {
   display: block;
   width: 100%;
+  margin: 0 0 10px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rf-record-feed.is-double .rf-record-card:last-child {
+  margin-bottom: 0;
+}
+
+.rf-record-feed.is-double .rf-record-card {
   min-width: 0;
-  margin: 0;
 }
 
 .rf-record-feed.is-double .rf-record-card__media {

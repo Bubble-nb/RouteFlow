@@ -84,7 +84,7 @@
     <div class="mark">R</div>
     <h1>正在更新 RouteFlow</h1>
     <p id="status">正在清理旧的网页缓存，不会删除你的本机行程和账号。</p>
-    <a href="/community?rf_build=160">如果页面没有自动打开，点这里</a>
+    <a href="/community?rf_build=161">如果页面没有自动打开，点这里</a>
   </main>
   <script>
     (async function refreshRouteFlow() {
@@ -100,8 +100,8 @@
         }
         status.textContent = "旧缓存已清理，正在打开新版 RouteFlow…";
         window.setTimeout(function () {
-          document.cookie = "rf_ios_build=160; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
-          window.location.replace("/community?rf_build=160");
+          document.cookie = "rf_ios_build=161; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
+          window.location.replace("/community?rf_build=161");
         }, 550);
       } catch (error) {
         status.textContent = "清理旧缓存失败，请点下方按钮打开新版。";
