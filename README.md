@@ -1,7 +1,7 @@
 # RouteFlow
 
 > 工程目录、界面品牌与 PWA 安装名称统一为 RouteFlow。
-
+> 此项目为比赛仅供评委使用的代码，若出现盗取代码等行为将追查到底
 把任意形式的旅行攻略，变成能在高德地图里逐站执行的旅行路书。
 
 当前状态：**RouteFlow Ultra Clear Liquid Glass 已完成**。一级导航为探索 / 旅程 / 记录 / 社区 / 我的；顶部工具栏、地图搜索/定位/信息面板、底部 Tab、桌面 rail 使用超透明玻璃（2–4px blur、低白色填充、边缘反射）。中文标题/地名/分区标签恢复霞鹜文楷 display，正文与控件使用系统无衬线；标题/主要按钮 400、正文 400，系统次要控件不超过 500；不使用 700 粗黑，字距按 Apple 阅读节奏调整。前端 60/60、后端 50/50 测试通过；360–1440px、桌面双栏和 PWA 离线 smoke 全部通过。最终材质说明见 `docs/routeflow-ultra-glass.md`，视觉审查见 `docs/routeflow-visual-audit.md`；本地数据基础见 `docs/routeflow-local-data.md`；Moment 见 `docs/routeflow-moments.md`；旅行回忆见 `docs/routeflow-memories.md`；循游见 `docs/routeflow-journey.md`；收藏见 `docs/routeflow-collections.md`；旅行日志见 `docs/routeflow-journals.md`；AI 作品见 `docs/routeflow-ai-creative.md`；高德互联见 `docs/routeflow-amap-integration.md`。
