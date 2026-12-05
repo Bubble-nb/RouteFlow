@@ -1,4 +1,4 @@
-const CACHE = "routeflow-v156";
+const CACHE = "routeflow-v160";
 const SHELL = [
   "/",
   "/index.html",

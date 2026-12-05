@@ -21,6 +21,7 @@ const EN: Record<string, string> = {
   "月光银": "Silver",
   "深色模式下自动使用夜间地图": "Dark mode uses the night map automatically",
   "减少动效": "Reduce motion",
+  "触感反馈": "Haptics",
   "旅行": "Travel",
   "默认交通方式": "Transport",
   "新行程默认": "Default",

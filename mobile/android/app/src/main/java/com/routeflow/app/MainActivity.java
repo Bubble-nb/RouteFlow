@@ -18,6 +18,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
@@ -164,6 +165,7 @@ public class MainActivity extends Activity {
         rootLayout.addView(glassLabels);
         webView.addJavascriptInterface(new GlassBridge(), "RouteFlowGlass");
         webView.addJavascriptInterface(new DownloadBridge(), "RouteFlowDownload");
+        webView.addJavascriptInterface(new HapticBridge(), "RouteFlowHaptics");
         setContentView(rootLayout);
 
         WebSettings settings = webView.getSettings();
@@ -356,6 +358,27 @@ public class MainActivity extends Activity {
         } catch (Exception error) {
             pendingCaptureFile = null;
             return null;
+        }
+    }
+
+    /** Light system-respecting haptics for taps and direct interactions. */
+    private final class HapticBridge {
+        @JavascriptInterface
+        public void play(String kind) {
+            runOnUiThread(() -> {
+                if (webView == null) return;
+                int feedback = HapticFeedbackConstants.KEYBOARD_TAP;
+                if ("select".equals(kind)) {
+                    feedback = HapticFeedbackConstants.VIRTUAL_KEY;
+                } else if ("warning".equals(kind)) {
+                    feedback = HapticFeedbackConstants.LONG_PRESS;
+                } else if ("success".equals(kind)) {
+                    feedback = Build.VERSION.SDK_INT >= 30
+                            ? HapticFeedbackConstants.CONFIRM
+                            : HapticFeedbackConstants.VIRTUAL_KEY;
+                }
+                webView.performHapticFeedback(feedback);
+            });
         }
     }
 

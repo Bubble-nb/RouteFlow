@@ -16,6 +16,7 @@ export interface SettingsState {
   mapStyle: MapStyle;
   uiFont: UIFont;
   reduceMotion: boolean;
+  haptics: boolean;
   defaultTransport: TransportMode;
   transportDefaultMigrated?: boolean;
   showStats: boolean;
@@ -24,6 +25,7 @@ export interface SettingsState {
   setMapStyle: (mapStyle: MapStyle) => void;
   setUiFont: (uiFont: UIFont) => void;
   setReduceMotion: (reduceMotion: boolean) => void;
+  setHaptics: (haptics: boolean) => void;
   setDefaultTransport: (transport: TransportMode) => void;
   setShowStats: (showStats: boolean) => void;
 }
@@ -37,6 +39,7 @@ export const useSettings = create<SettingsState>()(
       mapStyle: "normal",
       uiFont: "display",
       reduceMotion: false,
+      haptics: true,
       defaultTransport: "transit",
       transportDefaultMigrated: true,
       showStats: true,
@@ -50,6 +53,8 @@ export const useSettings = create<SettingsState>()(
         set({ uiFont, updatedAt: new Date().toISOString() }),
       setReduceMotion: (reduceMotion) =>
         set({ reduceMotion, updatedAt: new Date().toISOString() }),
+      setHaptics: (haptics) =>
+        set({ haptics, updatedAt: new Date().toISOString() }),
       setDefaultTransport: (defaultTransport) =>
         set({ defaultTransport, updatedAt: new Date().toISOString() }),
       setShowStats: (showStats) =>

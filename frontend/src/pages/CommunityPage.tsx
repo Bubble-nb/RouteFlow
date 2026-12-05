@@ -393,7 +393,7 @@ export default function CommunityPage() {
         position: [node.longitude, node.latitude],
         anchor: "bottom-center",
         offset: new AMap.Pixel(0, -22),
-        content: `<span class="rf-trace-marker">${node.traceCount}</span>`,
+        content: `<span class="rf-trace-marker" role="button" aria-label="查看这个地点的留痕">${node.traceCount}</span>`,
         zIndex: 80 + node.highestLevel,
       });
       marker.on?.("click", () => void openNode(node));

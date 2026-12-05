@@ -341,22 +341,17 @@ html[data-record-layout="true"] ::view-transition-new(rf-record-camera) {
   opacity: 1;
 }
 
-/* A true two-column photo wall. Each column is an independent flex stack:
-   this always produces two columns (even with two cards), never leaves a
-   text card under a tall neighbour, and avoids multi-column rebalancing. */
+/* True two-column photo wall. Cards are direct grid items so the layout can
+   never collapse into a single flex column when one column is empty. */
 .rf-record-feed.is-double {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 10px;
 }
 
-.rf-record-feed.is-double .rf-record-column {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.rf-record-feed.is-double .rf-record-card {
+  align-self: start;
 }
 
 .rf-record-feed.is-double .rf-record-card {

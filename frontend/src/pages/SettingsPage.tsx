@@ -122,6 +122,7 @@ export default function SettingsPage() {
     mapStyle,
     uiFont,
     reduceMotion,
+    haptics,
     defaultTransport,
     showStats,
     setTheme,
@@ -129,6 +130,7 @@ export default function SettingsPage() {
     setMapStyle,
     setUiFont,
     setReduceMotion,
+    setHaptics,
     setDefaultTransport,
     setShowStats,
   } = useSettings();
@@ -449,6 +451,11 @@ export default function SettingsPage() {
               <IconTile name="activity" tone="purple" />
               <span className="rf-settings__label">{t("减少动效")}</span>
               <Switch checked={reduceMotion} onChange={setReduceMotion} label={t("减少动效")} />
+            </Row>
+            <Row>
+              <IconTile name="activity" tone="purple" />
+              <span className="rf-settings__label">{t("触感反馈")}</span>
+              <Switch checked={haptics} onChange={setHaptics} label={t("触感反馈")} />
             </Row>
           </div>
         </section>

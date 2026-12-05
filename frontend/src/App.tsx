@@ -6,6 +6,7 @@ import { CloudSync } from "./features/cloud/CloudSync";
 import { ConfirmProvider } from "./features/dialogs/ConfirmDialog";
 import { LaunchGate } from "./features/launch/LaunchGate";
 import { rememberMorphOrigin } from "./lib/fluidMorph";
+import { haptic } from "./lib/haptics";
 import { useResolvedTheme } from "./lib/theme";
 import { useSettings } from "./stores/settingsStore";
 
@@ -150,6 +151,19 @@ export default function App() {
       if (event.target instanceof Element) {
         const trigger = event.target.closest("button");
         if (trigger) rememberMorphOrigin(trigger.getBoundingClientRect());
+        const hapticTarget = event.target.closest<HTMLElement>(
+          'button, [role="button"], a[href]',
+        );
+        if (
+          hapticTarget &&
+          event.pointerType !== "mouse" &&
+          !(
+            hapticTarget instanceof HTMLButtonElement &&
+            hapticTarget.disabled
+          )
+        ) {
+          haptic("tap");
+        }
       }
       if (!motionAllowed()) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;

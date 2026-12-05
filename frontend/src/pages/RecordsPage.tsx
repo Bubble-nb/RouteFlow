@@ -588,22 +588,7 @@ export default function RecordsPage() {
               </div>
 
               <div className={`rf-record-feed is-${layout}`}>
-                {layout === "double" ? (
-                  <>
-                    <div className="rf-record-column">
-                      {filteredMoments
-                        .filter((_, index) => index % 2 === 0)
-                        .map(renderRecordCard)}
-                    </div>
-                    <div className="rf-record-column">
-                      {filteredMoments
-                        .filter((_, index) => index % 2 === 1)
-                        .map(renderRecordCard)}
-                    </div>
-                  </>
-                ) : (
-                  filteredMoments.map(renderRecordCard)
-                )}
+                {filteredMoments.map(renderRecordCard)}
               </div>
             </>
           )}
