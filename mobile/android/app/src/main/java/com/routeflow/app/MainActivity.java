@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ContentValues;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -16,6 +17,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.HapticFeedbackConstants;
@@ -361,23 +365,68 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Light system-respecting haptics for taps and direct interactions. */
+    /**
+     * Light haptics for taps and direct interactions. A short direct vibration
+     * is used because some WebViews silently ignore performHapticFeedback when
+     * the keyboard-touch channel is disabled, which made the feature feel dead
+     * on several phones.
+     */
     private final class HapticBridge {
         @JavascriptInterface
         public void play(String kind) {
             runOnUiThread(() -> {
-                if (webView == null) return;
-                int feedback = HapticFeedbackConstants.KEYBOARD_TAP;
-                if ("select".equals(kind)) {
-                    feedback = HapticFeedbackConstants.VIRTUAL_KEY;
-                } else if ("warning".equals(kind)) {
-                    feedback = HapticFeedbackConstants.LONG_PRESS;
-                } else if ("success".equals(kind)) {
-                    feedback = Build.VERSION.SDK_INT >= 30
-                            ? HapticFeedbackConstants.CONFIRM
-                            : HapticFeedbackConstants.VIRTUAL_KEY;
+                Vibrator vibrator;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    VibratorManager manager =
+                            (VibratorManager) getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                    vibrator = manager == null ? null : manager.getDefaultVibrator();
+                } else {
+                    vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
                 }
-                webView.performHapticFeedback(feedback);
+                if (vibrator == null || !vibrator.hasVibrator()) {
+                    if (webView != null) {
+                        webView.performHapticFeedback(
+                                HapticFeedbackConstants.KEYBOARD_TAP
+                        );
+                    }
+                    return;
+                }
+                try {
+                    if (Build.VERSION.SDK_INT >= 26) {
+                        VibrationEffect effect;
+                        if ("success".equals(kind)) {
+                            effect = VibrationEffect.createWaveform(
+                                    new long[]{0, 10, 28, 10},
+                                    new int[]{0, 70, 0, 70},
+                                    -1
+                            );
+                        } else if ("warning".equals(kind)) {
+                            effect = VibrationEffect.createWaveform(
+                                    new long[]{0, 14, 26, 14},
+                                    new int[]{0, 95, 0, 95},
+                                    -1
+                            );
+                        } else {
+                            effect = VibrationEffect.createOneShot(
+                                    "select".equals(kind) ? 12 : 8,
+                                    70
+                            );
+                        }
+                        vibrator.vibrate(effect);
+                    } else {
+                        vibrator.vibrate(
+                                "success".equals(kind) || "warning".equals(kind)
+                                        ? 40
+                                        : 12
+                        );
+                    }
+                } catch (Exception error) {
+                    if (webView != null) {
+                        webView.performHapticFeedback(
+                                HapticFeedbackConstants.KEYBOARD_TAP
+                        );
+                    }
+                }
             });
         }
     }

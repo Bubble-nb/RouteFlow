@@ -156,7 +156,6 @@ export default function App() {
         );
         if (
           hapticTarget &&
-          event.pointerType !== "mouse" &&
           !(
             hapticTarget instanceof HTMLButtonElement &&
             hapticTarget.disabled

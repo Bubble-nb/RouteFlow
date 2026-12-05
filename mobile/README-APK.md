@@ -4,11 +4,11 @@
 
 `D:\RouteFlow\RouteFlow-Judge.apk`
 
-- 版本：1.0.4
+- 版本：1.0.5
 - 包名：`com.routeflow.app`
 - 最低系统：Android 7.0（API 24）
 - 签名证书 SHA-256：`a64fbbd61519a8ff944e327c655fead812a70d02c22310a4d0d1a182d54dc857`
-- 安装包 SHA-256：`5a913095cb883e0591a8baf0a368078813b3ce36899c485047109ce30db7a4bb`
+- 安装包 SHA-256：`14c386970da4204af0a377e86125fdf93a35f5eef3f73a723952f5d534335ffc`
 
 ## 安装
 
