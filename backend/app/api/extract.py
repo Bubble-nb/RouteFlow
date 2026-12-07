@@ -285,7 +285,7 @@ async def extract_itinerary(
         except Exception:  # noqa: BLE001 - AI must never block local extraction
             ai_warning = "AI 识别暂时不可用，已改用本地解析。"
 
-    if ai_plan and not ai_plan.days:
+    if ai_plan and not any(day.stops for day in ai_plan.days) and not ai_plan.unassigned_stops:
         ai_plan = None
 
     # A vision provider may reject one image while the text is still valuable.
@@ -343,7 +343,10 @@ async def extract_itinerary(
             status_code=422,
         )
 
-    plans_to_merge = ([ai_plan] if ai_plan else []) + mindmap_plans if ai_plan else local_plans
+    if ai_plan:
+        plans_to_merge = [ai_plan, *mindmap_plans]
+    else:
+        plans_to_merge = local_plans
     try:
         plan = merge_plans(plans_to_merge, all_documents)
     except ValueError as exc:

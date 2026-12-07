@@ -305,6 +305,271 @@ def _image_payload_to_plan(payload: Any, city: str | None) -> ExtractPlan | None
     )
 
 
+_TRANSPORT_ALIASES = {
+    "walking": "walking",
+    "walk": "walking",
+    "步行": "walking",
+    "走路": "walking",
+    "徒步": "walking",
+    "cycling": "cycling",
+    "bike": "cycling",
+    "bicycling": "cycling",
+    "骑行": "cycling",
+    "自行车": "cycling",
+    "driving": "driving",
+    "drive": "driving",
+    "car": "driving",
+    "驾车": "driving",
+    "开车": "driving",
+    "打车": "driving",
+    "taxi": "driving",
+    "transit": "transit",
+    "public": "transit",
+    "bus": "transit",
+    "subway": "transit",
+    "metro": "transit",
+    "公交": "transit",
+    "地铁": "transit",
+    "公共交通": "transit",
+}
+
+
+def _normalize_transport(value: Any) -> str:
+    if not isinstance(value, str):
+        return "unknown"
+    text = value.strip().lower()
+    if text in _TRANSPORT_ALIASES:
+        return _TRANSPORT_ALIASES[text]
+    if any(token in text for token in ("步行", "走路", "徒步", "walk")):
+        return "walking"
+    if any(token in text for token in ("骑行", "自行车", "单车", "cycling", "bike")):
+        return "cycling"
+    if any(token in text for token in ("驾车", "开车", "打车", "出租", "driving", "taxi", "car")):
+        return "driving"
+    if any(token in text for token in ("公交", "地铁", "公共交通", "transit", "bus", "subway", "metro")):
+        return "transit"
+    return "unknown"
+
+
+def _normalize_bool(value: Any, default: bool = False) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        normalized = value.strip().lower()
+        if normalized in {"true", "yes", "1", "是", "必去"}:
+            return True
+        if normalized in {"false", "no", "0", "否", "备选"}:
+            return False
+    return default
+
+
+def _normalize_source(value: Any) -> str:
+    if isinstance(value, str):
+        normalized = value.strip().lower()
+        if "推测" in normalized or "inferred" in normalized:
+            return "inferred"
+        if "确认" in normalized or "confirmed" in normalized:
+            return "user_confirmed"
+    return "explicit"
+
+
+def _normalize_int(value: Any, default: int | None = None) -> int | None:
+    if isinstance(value, bool):
+        return default
+    if isinstance(value, (int, float)):
+        return int(value)
+    if isinstance(value, str):
+        match = re.search(r"-?\d+", value)
+        if match:
+            return int(match.group(0))
+    return default
+
+
+def _normalize_time(value: Any) -> str | None:
+    if not isinstance(value, str):
+        return None
+    match = re.search(r"(\d{1,2})\s*[:：]\s*(\d{2})", value)
+    if not match:
+        return None
+    hour = int(match.group(1))
+    minute = int(match.group(2))
+    if not 0 <= hour <= 23 or not 0 <= minute <= 59:
+        return None
+    return f"{hour:02d}:{minute:02d}"
+
+
+def _normalize_ai_stop(
+    value: Any,
+    fallback_city: str | None,
+    fallback_order: int,
+) -> dict[str, Any] | None:
+    if isinstance(value, str):
+        value = {"name": value}
+    if not isinstance(value, dict):
+        return None
+    name = value.get("name") or value.get("originalName") or value.get("original_name")
+    if not isinstance(name, str) or not name.strip():
+        return None
+    name = name.strip()
+    original = value.get("originalName") or value.get("original_name") or name
+    if not isinstance(original, str) or not original.strip():
+        original = name
+    city = value.get("city") or fallback_city
+    address = value.get("address")
+    notes = value.get("notes")
+    source_text = value.get("sourceText") or value.get("source_text")
+    return {
+        "originalName": original.strip(),
+        "name": name,
+        "city": city if isinstance(city, str) and city.strip() else fallback_city,
+        "address": address if isinstance(address, str) and address.strip() else None,
+        "arrivalTime": _normalize_time(
+            value.get("arrivalTime") or value.get("arrival_time")
+        ),
+        "stayMinutes": _normalize_int(
+            value.get("stayMinutes") or value.get("stay_minutes")
+        ),
+        "transportToNext": _normalize_transport(
+            value.get("transportToNext") or value.get("transport_to_next")
+        ),
+        "required": _normalize_bool(value.get("required")),
+        "optional": _normalize_bool(value.get("optional")),
+        "order": max(
+            1,
+            _normalize_int(value.get("order"), fallback_order) or fallback_order,
+        ),
+        "informationSource": _normalize_source(
+            value.get("informationSource") or value.get("information_source")
+        ),
+        "notes": notes if isinstance(notes, str) else "",
+        "sourceText": source_text if isinstance(source_text, str) else None,
+    }
+
+
+def _normalize_text_payload(payload: Any, city: str | None) -> Any:
+    """Make text AI output tolerant of Chinese labels and loose field values.
+
+    DeepSeek/Doubao often return ``transportToNext: "步行"`` or
+    ``arrivalTime: "上午"``. Those are useful to a human but fail the strict
+    Pydantic enums, which previously discarded an otherwise valid extraction.
+    """
+    if not isinstance(payload, dict):
+        return payload
+    if isinstance(payload.get("trip"), dict):
+        payload = payload["trip"]
+    result = dict(payload)
+    raw_cities = payload.get("cities")
+    cities = (
+        [item.strip() for item in raw_cities if isinstance(item, str) and item.strip()]
+        if isinstance(raw_cities, list)
+        else []
+    )
+    fallback_city = cities[0] if cities else city
+
+    raw_days = payload.get("days")
+    if not isinstance(raw_days, list):
+        raw_days = []
+    days: list[dict[str, Any]] = []
+    for index, raw_day in enumerate(raw_days):
+        if isinstance(raw_day, list):
+            raw_stops = raw_day
+            day_title = ""
+            day_city = fallback_city
+        elif isinstance(raw_day, dict):
+            raw_stops = (
+                raw_day.get("stops")
+                or raw_day.get("places")
+                or raw_day.get("locations")
+                or []
+            )
+            day_title = raw_day.get("title") or ""
+            day_city = raw_day.get("city") or fallback_city
+        else:
+            continue
+        if not isinstance(raw_stops, list):
+            raw_stops = [raw_stops]
+        stops = []
+        for stop_index, raw_stop in enumerate(raw_stops, start=1):
+            stop = _normalize_ai_stop(raw_stop, day_city, stop_index)
+            if stop:
+                stops.append(stop)
+        if not stops:
+            continue
+        day_number = _normalize_int(
+            raw_day.get("dayNumber") if isinstance(raw_day, dict) else None,
+            index + 1,
+        )
+        days.append(
+            {
+                "dayNumber": max(1, day_number or index + 1),
+                "date": raw_day.get("date") if isinstance(raw_day, dict) else None,
+                "title": day_title if isinstance(day_title, str) else "",
+                "city": day_city,
+                "stops": stops,
+                "notes": raw_day.get("notes") if isinstance(raw_day, dict) else "",
+            }
+        )
+
+    raw_unassigned = (
+        payload.get("unassignedStops")
+        or payload.get("unassigned_stops")
+        or payload.get("unassignedPlaces")
+        or payload.get("unassigned_places")
+        or []
+    )
+    if isinstance(raw_unassigned, dict):
+        raw_unassigned = [raw_unassigned]
+    unassigned = []
+    if isinstance(raw_unassigned, list):
+        for index, raw_stop in enumerate(raw_unassigned, start=1):
+            stop = _normalize_ai_stop(raw_stop, fallback_city, index)
+            if stop:
+                unassigned.append(stop)
+
+    top_level_places = payload.get("places") or payload.get("stops")
+    if not days and isinstance(top_level_places, list) and top_level_places:
+        top_stops = [
+            stop
+            for index, raw_stop in enumerate(top_level_places, start=1)
+            if (stop := _normalize_ai_stop(raw_stop, fallback_city, index))
+        ]
+        if top_stops:
+            days.append(
+                {
+                    "dayNumber": 1,
+                    "date": None,
+                    "title": "",
+                    "city": fallback_city,
+                    "stops": top_stops,
+                    "notes": "",
+                }
+            )
+
+    result["days"] = days
+    result["unassignedStops"] = unassigned
+    result["cities"] = cities or ([city] if city else [])
+    result["title"] = payload.get("title") if isinstance(payload.get("title"), str) else "我的行程"
+    result["startDate"] = (
+        payload.get("startDate") if isinstance(payload.get("startDate"), str) else None
+    )
+    result["endDate"] = (
+        payload.get("endDate") if isinstance(payload.get("endDate"), str) else None
+    )
+    raw_warnings = payload.get("warnings")
+    raw_conflicts = payload.get("conflicts")
+    result["warnings"] = (
+        [item for item in raw_warnings if isinstance(item, str)]
+        if isinstance(raw_warnings, list)
+        else []
+    )
+    result["conflicts"] = (
+        [item for item in raw_conflicts if isinstance(item, str)]
+        if isinstance(raw_conflicts, list)
+        else []
+    )
+    return result
+
+
 class AiExtractionClient:
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
@@ -328,11 +593,12 @@ class AiExtractionClient:
                 if images:
                     plan = _image_payload_to_plan(payload, city)
                 else:
-                    if isinstance(payload, dict) and isinstance(payload.get("trip"), dict):
-                        payload = payload["trip"]
+                    payload = _normalize_text_payload(payload, city)
                     plan = ExtractPlan.model_validate(payload)
-                    if not plan.days:
+                    if not plan.days and not plan.unassigned_stops:
                         raise ValueError("AI returned no days")
+                    if not any(day.stops for day in plan.days) and not plan.unassigned_stops:
+                        raise ValueError("AI returned no places")
                 if plan is None:
                     raise ValueError("AI returned no places")
                 plan.source = "ai"

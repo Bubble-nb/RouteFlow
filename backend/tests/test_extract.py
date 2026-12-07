@@ -223,3 +223,42 @@ def test_extract_api_rejects_too_many_files() -> None:
 
     assert response.status_code == 413
     assert response.json()["error"]["code"] == "TOO_MANY_FILES"
+
+
+def test_ai_text_payload_normalizes_chinese_transport_and_times() -> None:
+    from app.schemas.extraction import ExtractPlan
+    from app.services.ai.client import _normalize_text_payload
+
+    payload = {
+        "title": "西安两日",
+        "cities": ["西安"],
+        "days": [
+            {
+                "dayNumber": 1,
+                "title": "第一天",
+                "stops": [
+                    {
+                        "name": "钟楼",
+                        "arrivalTime": "上午",
+                        "transportToNext": "步行",
+                        "informationSource": "原文",
+                    },
+                    {
+                        "name": "回民街",
+                        "arrivalTime": "10:30",
+                        "transportToNext": "地铁",
+                        "stayMinutes": "60分钟",
+                    },
+                ],
+            }
+        ],
+        "unassignedStops": [],
+    }
+    plan = ExtractPlan.model_validate(_normalize_text_payload(payload, "西安"))
+    assert [stop.name for stop in plan.days[0].stops] == ["钟楼", "回民街"]
+    assert plan.days[0].stops[0].arrival_time is None
+    assert plan.days[0].stops[0].transport_to_next.value == "walking"
+    assert plan.days[0].stops[0].information_source.value == "explicit"
+    assert plan.days[0].stops[1].arrival_time == "10:30"
+    assert plan.days[0].stops[1].transport_to_next.value == "transit"
+    assert plan.days[0].stops[1].stay_minutes == 60
